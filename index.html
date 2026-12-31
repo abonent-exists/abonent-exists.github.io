@@ -1,0 +1,3984 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0D0E14" />
+  <title>abonent_exists — Абонент существует частично</title>
+  <meta name="description" content="Абонент существует частично. AI-персонажи: выдуманные мужчины с биографией, шрамами и характером. Анкеты, фандом-коллекции и модульные миры для РП (18+)." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0D0E14;
+      --bg-soft: #12141E;
+      --card: #151722;
+      --elevated: #1C1F2E;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+
+      --text: #F2F3F7;
+      --text-muted: #9BA0B5;
+      --text-dim: #6C7188;
+
+      /* Палитра разделов */
+      --periwinkle: #8679D9;
+      --periwinkle-glow: rgba(134, 121, 217, 0.22);
+      --periwinkle-soft: rgba(134, 121, 217, 0.13);
+
+      --sapphire: #5B8DEF;
+      --sapphire-glow: rgba(91, 141, 239, 0.22);
+      --sapphire-soft: rgba(91, 141, 239, 0.13);
+
+      --dawn: #C996C8;
+      --dawn-glow: rgba(201, 150, 200, 0.22);
+      --dawn-soft: rgba(201, 150, 200, 0.13);
+
+      /* Активный акцент (меняется по вкладкам) */
+      --accent: var(--periwinkle);
+      --accent-glow: var(--periwinkle-glow);
+      --accent-soft: var(--periwinkle-soft);
+      --nav-gradient: linear-gradient(90deg, #8679D9, #ACA1EE);
+
+      --radius-lg: 18px;
+      --radius-md: 13px;
+      --radius-sm: 9px;
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    body[data-tab="characters"] {
+      --accent: var(--periwinkle);
+      --accent-glow: var(--periwinkle-glow);
+      --accent-soft: var(--periwinkle-soft);
+      --nav-gradient: linear-gradient(90deg, #8679D9, #ACA1EE);
+    }
+
+    body[data-tab="worlds"] {
+      --accent: var(--sapphire);
+      --accent-glow: var(--sapphire-glow);
+      --accent-soft: var(--sapphire-soft);
+      --nav-gradient: linear-gradient(90deg, #5B8DEF, #85B0FF);
+    }
+
+    body[data-tab="guide"] {
+      --accent: var(--dawn);
+      --accent-glow: var(--dawn-glow);
+      --accent-soft: var(--dawn-soft);
+      --nav-gradient: linear-gradient(90deg, #8679D9, #D496B7);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    /* Тонкое фоновое свечение */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 520px;
+      height: 360px;
+      background: radial-gradient(ellipse at center, var(--accent-glow) 0%, rgba(13, 14, 20, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+      transition: background 0.45s ease;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: 98px;
+    }
+
+    /* Шапка */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: rgba(13, 14, 20, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .age-pill-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 5px 11px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .age-pill-btn:hover,
+    .age-pill-btn:active {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    /* Контейнер вкладок */
+    .main-view {
+      padding: 16px;
+    }
+
+    .tab-section {
+      display: none;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Герой-блок со слоганом */
+    .hero-manifest {
+      position: relative;
+      padding: 18px 16px 16px;
+      margin-bottom: 20px;
+      background: linear-gradient(160deg, rgba(134, 121, 217, 0.13) 0%, rgba(21, 23, 34, 0.94) 60%);
+      border: 1px solid rgba(134, 121, 217, 0.26);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .hero-manifest::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(134, 121, 217, 0.16), transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--periwinkle);
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 27px;
+      font-weight: 600;
+      line-height: 1.15;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+
+    .hero-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      line-height: 1.5;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 16.5px;
+      color: #DDD7FF;
+      margin: 0;
+      padding-left: 11px;
+      border-left: 2px solid var(--periwinkle);
+    }
+
+    /* Заголовки разделов */
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 4px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.1;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+
+    .section-lead {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 0 0 16px;
+    }
+
+    /* Переключатель категорий (Все / Оригиналы / Сериалы / Новеллы) */
+    .category-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      margin-bottom: 12px;
+    }
+
+    .cat-btn {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: all 0.2s ease;
+    }
+
+    .cat-btn.active {
+      color: #FFFFFF;
+      background: rgba(134, 121, 217, 0.24);
+      box-shadow: inset 0 0 0 1px rgba(134, 121, 217, 0.52);
+    }
+
+    /* Поиск и жанры */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 14px 11px 38px;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-dim);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .filter-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      flex: 0 0 auto;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .filter-chip.active {
+      color: #FFFFFF;
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    /* Заголовки групп в общем каталоге */
+    .catalog-group {
+      margin-bottom: 24px;
+    }
+
+    .catalog-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .group-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 11px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .group-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #D5CEFF;
+    }
+
+    .group-meta {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+
+    /* СТРОГАЯ 2-КОЛОНОЧНАЯ СЕТКА (без наездов!) */
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .stack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .char-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .char-card:hover {
+      border-color: rgba(134, 121, 217, 0.48);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .char-card:active {
+      transform: scale(0.985);
+    }
+
+    .char-card.soon-card {
+      border-style: dashed;
+      border-color: rgba(255, 255, 255, 0.12);
+      background: rgba(21, 23, 34, 0.55);
+      cursor: default;
+    }
+
+    .char-card.soon-card:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: none;
+    }
+
+    .char-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: linear-gradient(170deg, #1A1D2B 0%, #10121B 100%);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .char-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Широкая карточка-коллекция (для фандомов с общим лорбуком) */
+    .collection-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid rgba(134, 121, 217, 0.25);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .collection-card:hover {
+      border-color: rgba(134, 121, 217, 0.58);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+    }
+
+    .collection-card:active {
+      transform: scale(0.99);
+    }
+
+    .collection-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(155deg, #1A1D2D 0%, #0E1019 100%);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .collection-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .collection-body {
+      padding: 13px 14px 14px;
+    }
+
+    .collection-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .collection-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--periwinkle);
+    }
+
+    .collection-lore-pill {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: #CBE0FF;
+      background: rgba(91, 141, 239, 0.16);
+      border: 1px solid rgba(91, 141, 239, 0.42);
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+
+    .collection-name {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.1;
+      margin: 0 0 5px;
+      color: var(--text);
+    }
+
+    .collection-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      line-height: 1.45;
+    }
+
+    .roster-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 9px;
+    }
+
+    .roster-chip {
+      font-size: 11px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 7px;
+      padding: 3px 8px;
+    }
+
+    .roster-chip.duo {
+      color: #F4DCF3;
+      background: linear-gradient(90deg, rgba(134, 121, 217, 0.22), rgba(201, 150, 200, 0.22));
+      border-color: rgba(201, 150, 200, 0.48);
+    }
+
+    /* Двойная карточка DUO внутри коллекции */
+    .duo-card {
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(155deg, rgba(134, 121, 217, 0.13) 0%, rgba(21, 23, 34, 0.96) 55%, rgba(201, 150, 200, 0.1) 100%);
+      border: 1px solid rgba(201, 150, 200, 0.36);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .duo-card:hover {
+      border-color: rgba(201, 150, 200, 0.65);
+    }
+
+    .duo-card:active {
+      transform: scale(0.99);
+    }
+
+    .duo-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(155deg, #1E1B2E 0%, #10111A 100%);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .duo-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .duo-body {
+      padding: 13px 14px;
+    }
+
+    .badge-duo {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #F7DFF6;
+      background: linear-gradient(90deg, rgba(134, 121, 217, 0.55), rgba(201, 150, 200, 0.55));
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 3px 9px;
+      white-space: nowrap;
+    }
+
+    .media-badges {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .badge-id {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      background: rgba(13, 14, 20, 0.8);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      padding: 3px 7px;
+      white-space: nowrap;
+    }
+
+    .badge-status {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: #DDD7FF;
+      background: rgba(134, 121, 217, 0.26);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(134, 121, 217, 0.58);
+      border-radius: 999px;
+      padding: 3px 8px;
+      white-space: nowrap;
+    }
+
+    .badge-status.soon {
+      color: var(--text-muted);
+      background: rgba(13, 14, 20, 0.78);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .badge-status.world {
+      color: #D2E3FF;
+      background: rgba(91, 141, 239, 0.26);
+      border-color: rgba(91, 141, 239, 0.58);
+    }
+
+    /* Заглушка для фото */
+    .img-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 34px 10px 12px;
+      text-align: center;
+      color: var(--text-dim);
+      gap: 7px;
+    }
+
+    .img-placeholder svg {
+      opacity: 0.45;
+      flex-shrink: 0;
+    }
+
+    .img-path-hint {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      line-height: 1.35;
+      color: var(--text-dim);
+      background: rgba(13, 14, 20, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      padding: 3px 6px;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .soon-plus {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 22px;
+      font-weight: 300;
+    }
+
+    .char-body {
+      padding: 11px 11px 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .char-world-tag {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--periwinkle);
+      margin-bottom: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    .soon-card .char-world-tag {
+      color: var(--text-dim);
+    }
+
+    .char-name {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.1;
+      margin: 0 0 4px;
+      color: var(--text);
+      overflow-wrap: break-word;
+    }
+
+    .soon-card .char-name {
+      color: var(--text-muted);
+    }
+
+    .char-role {
+      font-size: 12px;
+      line-height: 1.35;
+      color: var(--text-muted);
+      margin: 0 0 9px;
+    }
+
+    .card-genres {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: auto;
+    }
+
+    .genre-pill {
+      font-size: 10px;
+      line-height: 1.2;
+      color: #D5CEFF;
+      background: rgba(134, 121, 217, 0.14);
+      border: 1px solid rgba(134, 121, 217, 0.32);
+      border-radius: 999px;
+      padding: 3px 7px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .genre-pill.sapphire {
+      color: #C7DCFF;
+      background: rgba(91, 141, 239, 0.14);
+      border-color: rgba(91, 141, 239, 0.35);
+    }
+
+    /* Карточка модульного мира */
+    .world-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .world-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .world-card:hover {
+      border-color: rgba(91, 141, 239, 0.5);
+    }
+
+    .world-card:active {
+      transform: scale(0.99);
+    }
+
+    .world-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(155deg, #161F33 0%, #0E111A 100%);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .world-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .world-body {
+      padding: 14px 15px 15px;
+    }
+
+    .world-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sapphire);
+      margin-bottom: 4px;
+    }
+
+    .world-name {
+      font-family: var(--font-serif);
+      font-size: 27px;
+      font-weight: 600;
+      line-height: 1.1;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+
+    .world-tagline {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 0 0 11px;
+    }
+
+    /* Раздел "Как играть" */
+    .guide-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .guide-card.featured {
+      background: linear-gradient(160deg, rgba(134, 121, 217, 0.12) 0%, rgba(21, 23, 34, 0.96) 65%);
+      border-color: rgba(134, 121, 217, 0.28);
+    }
+
+    .guide-card.channel-card {
+      background: linear-gradient(160deg, rgba(201, 150, 200, 0.12) 0%, rgba(21, 23, 34, 0.96) 65%);
+      border-color: rgba(201, 150, 200, 0.3);
+    }
+
+    .guide-h3 {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+
+    .guide-text {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+      line-height: 1.55;
+    }
+
+    .guide-text:last-child {
+      margin-bottom: 0;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      background: rgba(13, 14, 20, 0.52);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 7px;
+      padding: 3px 7px;
+      flex-shrink: 0;
+    }
+
+    .step-body {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+
+    .step-body strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Кликабельные команды /settings и /lore */
+    .cmd-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #E2DCFF;
+      background: rgba(134, 121, 217, 0.18);
+      border: 1px solid rgba(134, 121, 217, 0.45);
+      border-radius: 6px;
+      padding: 1px 7px;
+      cursor: pointer;
+      vertical-align: baseline;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .cmd-chip:active {
+      transform: scale(0.95);
+      background: rgba(134, 121, 217, 0.34);
+    }
+
+    .cmd-chip.sapphire {
+      color: #D4E4FF;
+      background: rgba(91, 141, 239, 0.18);
+      border-color: rgba(91, 141, 239, 0.45);
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-periwinkle {
+      background: var(--periwinkle);
+      color: #FFFFFF;
+      box-shadow: 0 4px 18px rgba(134, 121, 217, 0.3);
+    }
+
+    .btn-sapphire {
+      background: var(--sapphire);
+      color: #FFFFFF;
+      box-shadow: 0 4px 18px rgba(91, 141, 239, 0.28);
+    }
+
+    .btn-outline-sapphire {
+      background: rgba(91, 141, 239, 0.1);
+      color: #CFE0FF;
+      border-color: rgba(91, 141, 239, 0.48);
+    }
+
+    .btn-outline-periwinkle {
+      background: rgba(134, 121, 217, 0.1);
+      color: #DDD7FF;
+      border-color: rgba(134, 121, 217, 0.48);
+    }
+
+    .btn-outline-dawn {
+      background: rgba(201, 150, 200, 0.12);
+      color: #F4DCF3;
+      border-color: rgba(201, 150, 200, 0.48);
+    }
+
+    .btn-ghost {
+      background: var(--elevated);
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin: 14px 0 12px;
+    }
+
+    .btn-row.single {
+      grid-template-columns: 1fr;
+    }
+
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Блок общего лорбука в коллекции */
+    .shared-lore-box {
+      background: linear-gradient(155deg, rgba(91, 141, 239, 0.14) 0%, rgba(21, 23, 34, 0.96) 72%);
+      border: 1px solid rgba(91, 141, 239, 0.36);
+      border-radius: var(--radius-lg);
+      padding: 14px 15px;
+      margin: 14px 0 18px;
+    }
+
+    .shared-lore-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sapphire);
+      margin-bottom: 4px;
+    }
+
+    .shared-lore-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      margin: 0 0 6px;
+      color: var(--text);
+    }
+
+    .shared-lore-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+      line-height: 1.48;
+    }
+
+    /* Памятка загрузки под кнопками скачивания */
+    .upload-memo {
+      background: rgba(13, 14, 20, 0.65);
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--periwinkle);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      margin-bottom: 16px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .upload-memo.world-memo {
+      border-left-color: var(--sapphire);
+    }
+
+    .upload-memo-title {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .upload-memo-line {
+      margin: 4px 0;
+    }
+
+    /* Нижняя навигация */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 540px;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: rgba(15, 17, 25, 0.93);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+    }
+
+    .nav-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 7px 4px 4px;
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .nav-btn::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: 34px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: var(--nav-gradient);
+      transition: transform 0.25s ease;
+    }
+
+    .nav-btn.active {
+      color: var(--text);
+    }
+
+    .nav-btn.active svg {
+      color: var(--accent);
+    }
+
+    .nav-btn.active::before {
+      transform: translateX(-50%) scaleX(1);
+    }
+
+    /* Полноэкранная шторка досье / коллекции / мира */
+    .sheet-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--bg);
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .sheet-overlay.open {
+      display: flex;
+      animation: sheetIn 0.24s ease;
+    }
+
+    @keyframes sheetIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sheet-inner {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding-bottom: 48px;
+    }
+
+    .sheet-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(13, 14, 20, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      padding: 6px 13px 6px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .sheet-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+      text-align: right;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .sheet-content {
+      padding: 16px;
+    }
+
+    /* Галерея */
+    .gallery-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: linear-gradient(160deg, #1A1D2B 0%, #10121B 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: zoom-in;
+      margin-bottom: 12px;
+    }
+
+    .gallery-stage.landscape {
+      aspect-ratio: 16 / 9;
+    }
+
+    .gallery-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      z-index: 3;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text);
+      background: rgba(13, 14, 20, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 7px;
+      padding: 4px 9px;
+    }
+
+    .gallery-zoom-hint {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      z-index: 3;
+      background: rgba(13, 14, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 5px;
+      color: var(--text-muted);
+      display: flex;
+    }
+
+    .gallery-dots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: -3px;
+      margin-bottom: 16px;
+    }
+
+    .frame-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .frame-btn.active {
+      color: #FFFFFF;
+      background: var(--periwinkle-soft);
+      border-color: var(--periwinkle);
+    }
+
+    .frame-btn.world-frame.active {
+      background: var(--sapphire-soft);
+      border-color: var(--sapphire);
+    }
+
+    /* Эпиграф и заголовки досье */
+    .epigraph {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 18px;
+      line-height: 1.4;
+      color: #DFDAFF;
+      margin: 0 0 12px;
+      padding: 10px 13px;
+      background: rgba(134, 121, 217, 0.08);
+      border-left: 2px solid var(--periwinkle);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .detail-name {
+      font-family: var(--font-serif);
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.08;
+      margin: 0 0 6px;
+    }
+
+    .detail-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+
+    .tags-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .tag-mini {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 9px;
+    }
+
+    /* Подвкладки внутри шторки */
+    .subtabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      margin: 16px 0;
+    }
+
+    .subtab-btn {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .subtab-btn.active {
+      color: #FFFFFF;
+      background: rgba(134, 121, 217, 0.22);
+      box-shadow: inset 0 0 0 1px rgba(134, 121, 217, 0.48);
+    }
+
+    .subtab-btn.world-subtab.active {
+      background: rgba(91, 141, 239, 0.22);
+      box-shadow: inset 0 0 0 1px rgba(91, 141, 239, 0.48);
+    }
+
+    .subpanel {
+      display: none;
+    }
+
+    .subpanel.active {
+      display: block;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    /* Текстовые блоки внутри досье */
+    .lore-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .lore-block h4 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+
+    .lore-block p {
+      font-size: 13.8px;
+      color: var(--text-muted);
+      margin: 0 0 9px;
+      line-height: 1.58;
+    }
+
+    .lore-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .feature-list {
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .feature-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.52;
+    }
+
+    .feature-list li::before {
+      content: '◦';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--periwinkle);
+      font-weight: 700;
+    }
+
+    .feature-list.sapphire-list li::before {
+      color: var(--sapphire);
+    }
+
+    .feature-list strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Карта мира */
+    .map-slot {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(155deg, #161C2C 0%, #0E1018 100%);
+      border: 1px solid rgba(134, 121, 217, 0.3);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin: 10px 0 12px;
+      cursor: zoom-in;
+    }
+
+    .map-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Карточки NPC */
+    .npc-group-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--periwinkle);
+      margin: 14px 0 9px;
+    }
+
+    .npc-group-title.sapphire {
+      color: var(--sapphire);
+    }
+
+    .npc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .npc-card {
+      display: flex;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px;
+      align-items: flex-start;
+    }
+
+    .npc-photo {
+      position: relative;
+      width: 78px;
+      height: 102px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: linear-gradient(160deg, #1B1E2D 0%, #11131C 100%);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .npc-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .npc-photo .img-placeholder {
+      padding: 6px;
+      gap: 3px;
+    }
+
+    .npc-photo .img-path-hint {
+      font-size: 8px;
+      padding: 2px 4px;
+    }
+
+    .npc-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .npc-name {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.15;
+      margin: 0 0 2px;
+      color: var(--text);
+    }
+
+    .npc-role {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--periwinkle);
+      margin-bottom: 6px;
+    }
+
+    .npc-role.sapphire {
+      color: var(--sapphire);
+    }
+
+    .npc-desc {
+      font-size: 12.8px;
+      color: var(--text-muted);
+      line-height: 1.48;
+      margin: 0;
+    }
+
+    /* Карточки "Кем быть?" */
+    .role-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .role-card h5 {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 600;
+      margin: 0 0 5px;
+      color: var(--text);
+    }
+
+    .role-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 0 0 11px;
+    }
+
+    /* Телеметрия */
+    .telemetry-box {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.5;
+      color: #CBE0FF;
+      background: rgba(13, 14, 20, 0.8);
+      border: 1px solid rgba(91, 141, 239, 0.35);
+      border-radius: var(--radius-sm);
+      padding: 10px 11px;
+      margin: 8px 0 10px;
+      overflow-wrap: anywhere;
+    }
+
+    /* Нижняя плашка ВИДЕО-ТИЗЕР */
+    .video-teaser-plate {
+      margin-top: 22px;
+      background: linear-gradient(155deg, rgba(134, 121, 217, 0.14) 0%, rgba(21, 23, 34, 0.96) 70%);
+      border: 1px solid rgba(134, 121, 217, 0.36);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .video-teaser-plate.world-video {
+      background: linear-gradient(155deg, rgba(91, 141, 239, 0.14) 0%, rgba(21, 23, 34, 0.96) 70%);
+      border-color: rgba(91, 141, 239, 0.36);
+    }
+
+    .video-plate-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 15px;
+      cursor: pointer;
+    }
+
+    .video-plate-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .play-orb {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--periwinkle);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 18px rgba(134, 121, 217, 0.45);
+    }
+
+    .world-video .play-orb {
+      background: var(--sapphire);
+      box-shadow: 0 0 18px rgba(91, 141, 239, 0.45);
+    }
+
+    .video-plate-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #D5CEFF;
+    }
+
+    .world-video .video-plate-kicker {
+      color: #C7DCFF;
+    }
+
+    .video-plate-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .video-plate-toggle {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      background: rgba(13, 14, 20, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      flex-shrink: 0;
+    }
+
+    .video-player-wrap {
+      display: none;
+      padding: 0 14px 14px;
+    }
+
+    .video-player-wrap.open {
+      display: block;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    .video-player-wrap video {
+      width: 100%;
+      max-height: 70vh;
+      border-radius: var(--radius-md);
+      background: #08090D;
+      display: block;
+    }
+
+    .video-fallback {
+      display: none;
+      padding: 18px 14px;
+      text-align: center;
+      background: rgba(13, 14, 20, 0.78);
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Модалка 18+ */
+    .age-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(8, 9, 14, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .age-modal.open {
+      display: flex;
+    }
+
+    .age-box {
+      width: 100%;
+      max-width: 400px;
+      background: linear-gradient(170deg, #191B28 0%, #11131D 100%);
+      border: 1px solid rgba(134, 121, 217, 0.35);
+      border-radius: 22px;
+      padding: 26px 22px 22px;
+      text-align: center;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    .age-badge-big {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: #E2DCFF;
+      background: rgba(134, 121, 217, 0.2);
+      border: 1px solid rgba(134, 121, 217, 0.52);
+      border-radius: 999px;
+      padding: 5px 14px;
+      margin-bottom: 14px;
+    }
+
+    .age-brand {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+
+    .age-title {
+      font-family: var(--font-serif);
+      font-size: 29px;
+      font-weight: 600;
+      line-height: 1.12;
+      margin: 0 0 10px;
+      color: var(--text);
+    }
+
+    .age-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 16px;
+      color: #D7D0FF;
+      margin: 0 0 14px;
+    }
+
+    .age-warn {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin: 0 0 18px;
+    }
+
+    .age-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    /* Лайтбокс */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(6, 7, 11, 0.95);
+      backdrop-filter: blur(12px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 14px;
+      object-fit: contain;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .lightbox-fallback {
+      width: 100%;
+      max-width: 340px;
+      padding: 28px 20px;
+      text-align: center;
+      background: var(--card);
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .lightbox-caption {
+      margin-top: 14px;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--text);
+      text-align: center;
+    }
+
+    .lightbox-path {
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    /* Тост-уведомление */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 150;
+      max-width: calc(100% - 32px);
+      background: rgba(24, 27, 40, 0.96);
+      border: 1px solid rgba(134, 121, 217, 0.5);
+      color: var(--text);
+      font-size: 13px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      background: var(--card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+  </style>
+</head>
+<body data-tab="characters">
+
+  <!-- Плашка возрастного ограничения 18+ / 21+ -->
+  <div class="age-modal" id="ageModal" role="dialog" aria-modal="true">
+    <div class="age-box" id="ageGateMain">
+      <div class="age-badge-big">18+ / 21+</div>
+      <div class="age-brand">abonent_exists</div>
+      <h2 class="age-title">Абонент существует частично</h2>
+      <p class="age-quote">«Он тебе напишет. Правда, только если ты сама начнёшь.»</p>
+      <p class="age-warn">
+        Архив содержит авторские ролевые анкеты и модульные миры в жанрах тёмного фэнтези и триллеров со взрослыми темами (рейтинг 18+ / 21+). Подтвердите свой возраст для входа.
+      </p>
+      <div class="age-actions">
+        <button class="btn btn-periwinkle" id="ageConfirmBtn">Мне есть 18 — Войти</button>
+        <button class="btn btn-ghost" id="ageDenyBtn">Мне нет 18</button>
+      </div>
+    </div>
+
+    <div class="age-box" id="ageGateBlocked" style="display:none;">
+      <div class="age-badge-big">ДОСТУП ОГРАНИЧЕН</div>
+      <h2 class="age-title">Вход только для совершеннолетних</h2>
+      <p class="age-warn">
+        Материалы архива предназначены исключительно для взрослой аудитории 18+. Возвращайся, когда подрастёшь.
+      </p>
+      <div class="age-actions">
+        <button class="btn btn-ghost" id="ageBackBtn">Вернуться к выбору</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Верхняя шапка -->
+    <header class="top-header">
+      <div class="brand-mark">
+        <span class="brand-dot"></span>
+        <span>abonent_exists</span>
+      </div>
+      <button class="age-pill-btn" id="reopenAgeBtn" title="Возрастное ограничение 18+">18+</button>
+    </header>
+
+    <main class="main-view">
+      <!-- ==================== РАЗДЕЛ 1: ПЕРСОНАЖИ И КОЛЛЕКЦИИ ==================== -->
+      <section class="tab-section active" id="tab-characters">
+        <div class="hero-manifest">
+          <div class="hero-kicker">АВТОРСКИЙ АРХИВ • 18+</div>
+          <h1 class="hero-title">Абонент существует частично</h1>
+          <p class="hero-desc">
+            AI-персонажи: выдуманные мужчины с биографией, шрамами и характером. Анкеты и сюжетные завязки для РП.
+          </p>
+          <p class="hero-tagline">Он тебе напишет. Правда, только если ты сама начнёшь.</p>
+        </div>
+
+        <p class="section-eyebrow" id="charCountLabel">DOSSIER CATALOG</p>
+        <h2 class="section-title">Каталог персонажей</h2>
+
+        <!-- Главные категории -->
+        <div class="category-bar" id="categoryBar">
+          <button type="button" class="cat-btn active" data-cat="all">Все</button>
+          <button type="button" class="cat-btn" data-cat="originals">Оригиналы</button>
+          <button type="button" class="cat-btn" data-cat="novels">Новеллы</button>
+          <button type="button" class="cat-btn" data-cat="series">Сериалы</button>
+        </div>
+
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" class="search-input" id="charSearch" placeholder="Найти героя, фандом или жанр..." />
+        </div>
+
+        <div class="filter-row" id="genreFilters"></div>
+
+        <div id="catalogContainer"></div>
+      </section>
+
+      <!-- ==================== РАЗДЕЛ 2: МОДУЛЬНЫЕ МИРЫ ==================== -->
+      <section class="tab-section" id="tab-worlds">
+        <p class="section-eyebrow" id="worldCountLabel">MODULAR WORLDS // 01</p>
+        <h2 class="section-title">Модульные миры</h2>
+        <p class="section-lead">
+          Готовые вселенные со своими законами, локациями и NPC, в которые можно отправить любого вашего персонажа.
+        </p>
+
+        <div class="world-list" id="worldList"></div>
+      </section>
+
+      <!-- ==================== РАЗДЕЛ 3: КАК ИГРАТЬ ==================== -->
+      <section class="tab-section" id="tab-guide">
+        <p class="section-eyebrow">GUIDE &amp; ARCHIVE // INFO</p>
+        <h2 class="section-title">Как играть</h2>
+
+        <div class="guide-card featured">
+          <h3 class="guide-h3">Открытые форматы для любых платформ</h3>
+          <p class="guide-text">
+            Все анкеты персонажей (.txt) и лорбуки миров (.json) собраны в стандартных открытых форматах. Их можно использовать на любой удобной вам площадке или в ИИ-боте для ролевых игр, который поддерживает загрузку пользовательских промптов и лорбуков (включая веб-платформы, SillyTavern и Telegram-боты).
+          </p>
+          <p class="guide-text">
+            Лично я собираю и тестирую эти истории в Telegram-боте <strong>Limerence</strong> — ниже короткая шпаргалка, куда нажимать именно там, чтобы не запутаться.
+          </p>
+          <a class="btn btn-periwinkle" href="https://t.me/Limerence_Stories_bot" target="_blank" rel="noopener noreferrer">
+            Открыть @Limerence_Stories_bot ↗
+          </a>
+        </div>
+
+        <div class="guide-card">
+          <h3 class="guide-h3">Запуск в Limerence за 3 шага</h3>
+          <p class="guide-text">
+            Нажмите на любую команду ниже — она сразу скопируется в буфер обмена.
+          </p>
+          <div class="steps-list">
+            <div class="step-item">
+              <span class="step-num">01</span>
+              <div class="step-body">
+                <strong>Создайте приватную группу с Темами</strong> через бота (одна история — одна отдельная Тема) и опишите свою героиню.
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">02</span>
+              <div class="step-body">
+                <strong>Загрузите анкету персонажа (.txt):</strong> отправьте команду
+                <button type="button" class="cmd-chip" data-copy="/settings">/settings</button> → выберите <strong>«📝 Промпт»</strong> и вставьте текст или файл анкеты.
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">03</span>
+              <div class="step-body">
+                <strong>Импортируйте лорбук мира (.json):</strong> отправьте команду
+                <button type="button" class="cmd-chip sapphire" data-copy="/lore">/lore</button> → нажмите <strong>«📚 Загрузить книгу»</strong> и отправьте скачанный <code>.json</code> файл.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-card channel-card" id="contactsCard"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Нижняя панель навигации -->
+  <nav class="bottom-nav" aria-label="Основная навигация">
+    <button class="nav-btn active" data-target="characters">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+      <span>Персонажи</span>
+    </button>
+
+    <button class="nav-btn" data-target="worlds">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="2" y1="12" x2="22" y2="12"></line>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+      </svg>
+      <span>Миры</span>
+    </button>
+
+    <button class="nav-btn" data-target="guide">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+      </svg>
+      <span>Как играть</span>
+    </button>
+  </nav>
+
+  <!-- Полноэкранная шторка деталей (Коллекция / Персонаж / Мир) -->
+  <div class="sheet-overlay" id="detailSheet" role="dialog" aria-modal="true">
+    <div class="sheet-inner">
+      <div class="sheet-topbar">
+        <button class="back-btn" id="closeSheetBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span id="sheetBackLabel">Назад</span>
+        </button>
+        <span class="sheet-code" id="sheetCode">ID-01</span>
+      </div>
+      <div class="sheet-content" id="sheetContent"></div>
+    </div>
+  </div>
+
+  <!-- Лайтбокс для увеличения фото и карты -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="lightbox-close" id="closeLightboxBtn" aria-label="Закрыть">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-fallback" id="lightboxFallback" style="display:none;">
+      Фотография ещё не загружена в репозиторий.<br /><br />
+      Положите файл по пути:<br />
+      <code id="lightboxFallbackPath" style="color:#DDD7FF;"></code>
+    </div>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+    <div class="lightbox-path" id="lightboxPath"></div>
+  </div>
+
+  <!-- Тост-уведомление -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================================================
+       ЕДИНАЯ БАЗА КАТАЛОГА (CATALOG_DATA)
+       Категории:
+       - "originals" -> Оригиналы (сольные карточки)
+       - "novels"    -> Визуальные новеллы (коллекции с общим лорбуком + DUO)
+       - "series"    -> ТВ / Сериалы (коллекции и сольные герои)
+       ========================================================================= */
+    const CATALOG_DATA = {
+      contacts: {
+        channelTitle: "Абонент существует частично",
+        telegramUrl: "https://t.me/abonent_exists",
+        telegramLabel: "@abonent_exists",
+        description: "Публичный Telegram-канал с обновлениями каталога, новыми анкетами, артами и видео-тизерами. Если возникли вопросы по файлам или запуску — смело пишите в комментариях под постами.",
+        instagramUrl: "",
+        tiktokUrl: ""
+      },
+
+      /* -----------------------------------------------------------------------
+         1. СОЛЬНЫЕ ПЕРСОНАЖИ (Оригиналы и одиночные герои из сериалов)
+         ----------------------------------------------------------------------- */
+      soloCharacters: [
+        {
+          id: "damon-atreon",
+          category: "originals",
+          code: "OC-01",
+          status: "ON",
+          worldShort: "ТАЛАССИЯ • 21+",
+          name: "Дамон Атреон",
+          role: "Проклятый царевич",
+          subtitle: "Проклятый царевич Талассии, фактический правитель умирающего полиса, который держит мир на расстоянии вытянутого клинка.",
+          mainGenres: ["Тёмное фэнтези", "Античность", "Slow Burn"],
+          allGenres: [
+            "Mythological Dark Fantasy",
+            "Greek Mythology Retelling",
+            "Slow Burn",
+            "Enemies to Lovers / Strangers",
+            "Court & Port Intrigue",
+            "Primal Dominance",
+            "Gothic & Brine Atmosphere",
+            "21+"
+          ],
+          epigraph: "«Не давай обещаний морю. Оно, в отличие от людей, держит слово до конца».",
+          cover: "img/characters/damon/1.jpg",
+          gallery: [
+            { src: "img/characters/damon/1.jpg", caption: "Дамон Атреон — Портрет 01" },
+            { src: "img/characters/damon/2.jpg", caption: "Дамон Атреон — Портрет 02" },
+            { src: "img/characters/damon/3.jpg", caption: "Дамон Атреон — Портрет 03" }
+          ],
+          files: {
+            promptFile: "files/Damon_Atreon_Prompt_Final.txt",
+            promptLabel: "Анкета (.txt)",
+            loreFile: "files/Talassia_Lorebook_Final.json",
+            loreLabel: "Лорбук (.json)",
+            loreEntriesCount: 27
+          },
+          video: {
+            src: "video/damon.mp4",
+            poster: "img/characters/damon/1.jpg",
+            title: "Видео-тизер: Дамон Атреон"
+          },
+          dossier: {
+            aboutChar: [
+              "Он носит власть как кандалы. Двадцать шесть лет, штормовые серые глаза, тёмные кудри, пахнущие солью и кипарисом, и серебряные браслеты матери на запястьях.",
+              "Дамон принципиально отказывается от коронации, пока жив изгнанный отец — и пока не выплачен долг, запечатанный в глубине. Под его кожей при лунном свете мерцает серебряный след волн, а в жилах течёт ледяная гордость. Он держит спину прямо не ради позы, а потому что уступить — значит позволить пучине победить."
+            ],
+            worldTitle: "О мире: Талассия — Край мёртвых алтарей",
+            worldMap: {
+              src: "img/worlds/talassia/map.jpg",
+              caption: "Карта Талассии и побережья"
+            },
+            worldText: [
+              "Около 400 года до н. э. Суровое приморское царство на скалистом мысу Эгейского побережья. Семьсот душ, прижатых к чёрному камню, каменистые оливковые террасы и Белый Акрополь, вросший в скалу над кипящим прибоем.",
+              "Дельфы молчат, на алтарях олимпийцев остыл серый пепел — боги отвернулись от этого берега. Соседние полисы обходят Талассию стороной, купцы боятся проклятой гавани, а из пучины за рифами по ночам доносится тягучее пение сирены. Здесь выживают морем — и моря же боятся больше смерти."
+            ],
+            mysteryTitle: "Тайна Чёрной пучины",
+            mysteryText: [
+              "Тринадцать лет назад, в Год мёртвых сетей, Талассия заключила сделку с морем. Цена была отдана — и город выжил. Но с тех пор у каждого прилива есть счёт. Дамон несёт на себе печать той древней платы: его тело помнит бездну, а за три дня до каждой безлунной ночи он уходит из верхних покоев Акрополя в затопленные лабиринты под скалой, запираясь за тяжёлыми решётками.",
+              "Нижний полис шепчется, заговорщики в совете точат ножи, а у входа в гавань бросает якорь чужеземная трирема. Время до новой тёмной луны тает, и каждый шторм может стать последним."
+            ],
+            gameplayHighlights: [
+              {
+                title: "Свобода романа и автономные NPC",
+                text: "У Дамона нет монополии на твоё внимание: можно ломать каменную броню проклятого царевича, шагнуть на борт к дерзкому контрабандисту, испытать на прочность выдержку капитана стражи или завоевать доверие тихой ныряльщицы."
+              },
+              {
+                title: "Механика лунного цикла",
+                text: "Над каждым ходом идёт реальный отсчёт фаз луны и дней до Новолуния. За трое суток до тёмной ночи Белый Акрополь погружается в «затишье перед приливом», а в ночь без луны проклятие берёт своё — ровно на одну ночь в цикле."
+              },
+              {
+                title: "Полис живёт своей жизнью",
+                text: "Рыбаки бунтуют при пустых сетях, архонт Каллистрат плетёт интриги в Акрополе, контрабандисты торгуют за мысом, а приливы открывают затопленные пещеры."
+              },
+              {
+                title: "Опасность реальна для всех",
+                text: "Ошибки имеют вес, море не прощает слабости, а финал не предопределён."
+              }
+            ],
+            closingLine: "Мрачный античный эпос, в котором каждый прилив приносит новую угрозу, а доверие стоит дороже царского золота. Готова ли ты ступить на камни Талассии и встретить её шторм?"
+          },
+          npcGroups: [
+            {
+              title: "Мифологические существа и магия с ценой",
+              items: [
+                {
+                  name: "Кето",
+                  role: "Древний морской змей",
+                  photo: "img/worlds/talassia/npc/keto.jpg",
+                  desc: "Хозяин затопленных лабиринтов под Белым Акрополем. Свирепый и смертельно опасный для чужаков, он признаёт в Дамоне равного хищника глубин."
+                },
+                {
+                  name: "Астер",
+                  role: "Сумеречный грифон",
+                  photo: "img/worlds/talassia/npc/aster.jpg",
+                  desc: "Воздушный страж мыса и единственный, кого Дамон может назвать настоящим другом. Древний, язвительный и болезненно логичный: презирает людскую суету, первым замечает чужие паруса и с едким сарказмом сбивает с царевича мрачный пафос."
+                },
+                {
+                  name: "Мелиноя",
+                  role: "Сирена дальних скал",
+                  photo: "img/worlds/talassia/npc/melinoia.jpg",
+                  desc: "Таинственная обитательница чёрных рифов за мысом и главное ночное поверье рыбаков. В безветренные ночи и перед штормом над водой стелется её тягучее пение, сулящее перемену ветра, бурю или беду."
+                },
+                {
+                  name: "Нерей",
+                  role: "Древний гиппокамп",
+                  photo: "img/worlds/talassia/npc/nereus.jpg",
+                  desc: "Первобытный обитатель Чёрной пучины, мыслящий эпохами и течениями. Редко выходит на разговор со смертными, но помнит Талассию ещё до Года мёртвых сетей и хранит правду о подлинной цене сделки с морем."
+                }
+              ]
+            },
+            {
+              title: "Люди и обитатели побережья",
+              items: [
+                {
+                  name: "Терон",
+                  role: "Капитан дворцовой стражи",
+                  photo: "img/worlds/talassia/npc/theron.jpg",
+                  desc: "Правая рука Дамона, его спарринг-партнёр и единственный смертный, которому царевич доверяет бронзовый ключ от решётки затопленного лабиринта перед новолунием. Суровый, немногословный воин спартанского склада: не льстит, не жалеет и держит данное слово."
+                },
+                {
+                  name: "Иланта",
+                  role: "Глубоководная ныряльщица",
+                  photo: "img/worlds/talassia/npc/ilanta.jpg",
+                  desc: "Тихая, наблюдательная и чуть диковатая «морская кошка» Нижнего полиса, поднимающая со дна древние амфоры и реликвии без всякого снаряжения."
+                },
+                {
+                  name: "Лигея",
+                  role: "Оракул и травница Чёрных утёсов",
+                  photo: "img/worlds/talassia/npc/ligeia.jpg",
+                  desc: "Отстранённая провидица, живущая в продуваемом гроте над прибоем среди связок сухой полыни и лавра. Не служит ни Акрополю, ни заговорщикам, слышит обрывки воли древних сил и варит редкие снадобья."
+                },
+                {
+                  name: "Аристокл",
+                  role: "Наварх и контрабандист",
+                  photo: "img/worlds/talassia/npc/aristokl.jpg",
+                  desc: "Дерзкий капитан быстроходной чужеземной триремы, регулярно бросающей якорь за мысом Талассии. Скупает реликвии со дна, торгует вином, сильфием и «живым товаром». Свободный, обаятельный и флиртующий антипод хмурого царевича."
+                },
+                {
+                  name: "Архонт Каллистрат",
+                  role: "Хранитель угасших храмов",
+                  photo: "img/worlds/talassia/npc/kallistrat.jpg",
+                  desc: "Холодный, безупречно вежливый политик совета знати в белом гиматии, чья учтивость острее любого клинка. Убеждён, что олимпийцы отвернулись от Талассии из-за греха царского дома, и тонко расшатывает власть Дамона чужими руками."
+                },
+                {
+                  name: "Лаомедон",
+                  role: "Изгнанный царь Талассии",
+                  photo: "img/worlds/talassia/npc/laomedon.jpg",
+                  desc: "Отец Дамона, живущий в суровом изгнании на дальнем скалистом острове. Чьё имя в Белом Акрополе под негласным запретом — и на мысу шепчутся, что старый царь до сих пор не сводит глаз с Талассии и хранит тайны, о которых молчат все остальные."
+                }
+              ]
+            }
+          ],
+          playerRoles: [
+            {
+              title: "Чужеземка / Выжившая",
+              desc: "Выброшенная на скалистый берег Талассии после кораблекрушения триремы — без союзников, но с тайной, которая быстро привлечёт внимание и гавани, и Акрополя.",
+              copyText: "Моя героиня — чужеземка, единственная выжившая после ночного кораблекрушения у скал Талассии. Утром её находит патруль на берегу у Нижнего полиса."
+            },
+            {
+              title: "Жрица угасшего храма",
+              desc: "Ищущая ответы среди заброшенных святилищ на оливковых холмах и пытающаяся понять, почему Дельфы молчат, а алтари олимпийцев остыли.",
+              copyText: "Моя героиня — жрица, прибывшая в Талассию ради угасших храмов на оливковых холмах, чтобы выяснить, почему боги отвернулись от этого берега."
+            },
+            {
+              title: "Посланница / Шпионка",
+              desc: "Отправленная старейшинами соседнего полиса или изгнанным царём Лаомедоном с тайным поручением — игра на тонком льду между Акрополем и гаванью.",
+              copyText: "Моя героиня — тайная посланница, прибывшая в Талассию на чужом судне под видом торговки с поручением разузнать о слабости Белого Акрополя и проклятии царевича."
+            }
+          ]
+        },
+
+        {
+          id: "dexter-morgan",
+          category: "series",
+          code: "TV-01",
+          status: "СКОРО",
+          worldShort: "ДЕКСТЕР • 21+",
+          name: "Декстер Морган",
+          role: "Эксперт по брызгам крови",
+          subtitle: "Тот самый Декстер Морган — безупречный криминалист полиции Майами днём и холодный охотник со своим Кодексом ночью.",
+          mainGenres: ["Триллер", "Криминал", "Детектив"],
+          allGenres: ["Psychological Thriller", "Crime Drama", "Dark Romance", "Miami Noir", "21+"],
+          epigraph: "«Сегодня та самая ночь. И она будет случаться снова и снова.»",
+          cover: "img/characters/dexter/1.jpg",
+          gallery: [
+            { src: "img/characters/dexter/1.jpg", caption: "Декстер Морган — Портрет 01" }
+          ],
+          files: {
+            promptFile: "files/Dexter_Morgan_Prompt.txt",
+            promptLabel: "Анкета (.txt)",
+            loreFile: null,
+            loreLabel: ""
+          },
+          video: null,
+          dossier: {
+            aboutChar: [
+              "Карточка готовится к публикации. Здесь появится полное описание персонажа, завязки старта и готовый файл анкеты для загрузки в бота."
+            ]
+          }
+        }
+      ],
+
+      /* -----------------------------------------------------------------------
+         2. ФАНДОМ-КОЛЛЕКЦИИ (Несколько героев + один общий лорбук + DUO)
+         ----------------------------------------------------------------------- */
+      collections: [
+        /* --- ВИЗУАЛЬНЫЕ НОВЕЛЛЫ --- */
+        {
+          id: "heavens-secret",
+          category: "novels",
+          code: "VN-01",
+          status: "СКОРО",
+          eyebrow: "ВИЗУАЛЬНАЯ НОВЕЛЛА • 21+",
+          name: "Секрет Небес",
+          tagline: "Ангелы, демоны, Школа Непризнанных и запретное притяжение — четыре сольные анкеты, двойной сценарий и один общий лорбук для всей вселенной.",
+          banner: "img/collections/hs/banner.jpg",
+          mainGenres: ["Тёмное фэнтези", "Мистика", "DUO"],
+          allGenres: ["Dark Fantasy", "Angels & Demons", "Slow Burn", "Enemies to Lovers", "DUO", "21+"],
+          sharedLore: {
+            file: "files/HS_Lorebook.json",
+            label: "Скачать общий лорбук «Секрет Небес» (.json)",
+            desc: "Один общий лорбук мира, локаций, законов и NPC — подходит сразу для всех героев этой коллекции и двойной анкеты."
+          },
+          video: null,
+          members: [
+            {
+              id: "hs-lucifer",
+              code: "HS-01",
+              status: "СКОРО",
+              name: "Люцифер",
+              role: "Сын Сатаны",
+              subtitle: "Дерзкий, опасный и невыносимо притягательный демон — полный текст и анкета скоро появятся в архиве.",
+              cover: "img/characters/hs-lucifer/1.jpg",
+              gallery: [{ src: "img/characters/hs-lucifer/1.jpg", caption: "Люцифер — Портрет 01" }],
+              mainGenres: ["Тёмное фэнтези", "Enemies to Lovers"],
+              promptFile: "files/HS_Lucifer_Prompt.txt",
+              about: ["Описание персонажа без спойлеров и файл анкеты будут добавлены при наполнении коллекции."]
+            },
+            {
+              id: "hs-malbonte",
+              code: "HS-02",
+              status: "СКОРО",
+              name: "Мальбонте",
+              role: "Рождённый из двух начал",
+              subtitle: "Холодный, сдержанный и пугающе могущественный — баланс света и тьмы на лезвии клинка.",
+              cover: "img/characters/hs-malbonte/1.jpg",
+              gallery: [{ src: "img/characters/hs-malbonte/1.jpg", caption: "Мальбонте — Портрет 01" }],
+              mainGenres: ["Тёмное фэнтези", "Slow Burn"],
+              promptFile: "files/HS_Malbonte_Prompt.txt",
+              about: ["Описание персонажа без спойлеров и файл анкеты будут добавлены при наполнении коллекции."]
+            },
+            {
+              id: "hs-dino",
+              code: "HS-03",
+              status: "СКОРО",
+              name: "Дино",
+              role: "Ангел",
+              subtitle: "Благородный, верный и разрывающийся между долгом перед Небесами и собственным выбором.",
+              cover: "img/characters/hs-dino/1.jpg",
+              gallery: [{ src: "img/characters/hs-dino/1.jpg", caption: "Дино — Портрет 01" }],
+              mainGenres: ["Тёмное фэнтези", "Романтика"],
+              promptFile: "files/HS_Dino_Prompt.txt",
+              about: ["Описание персонажа без спойлеров и файл анкеты будут добавлены при наполнении коллекции."]
+            },
+            {
+              id: "hs-astaroth",
+              code: "HS-04",
+              status: "СКОРО",
+              name: "Астарот",
+              role: "Бунтарь с острым языком",
+              subtitle: "Язвительный, непредсказуемый и играющий по собственным правилам.",
+              cover: "img/characters/hs-astaroth/1.jpg",
+              gallery: [{ src: "img/characters/hs-astaroth/1.jpg", caption: "Астарот — Портрет 01" }],
+              mainGenres: ["Тёмное фэнтези", "Мистика"],
+              promptFile: "files/HS_Astaroth_Prompt.txt",
+              about: ["Описание персонажа без спойлеров и файл анкеты будут добавлены при наполнении коллекции."]
+            }
+          ],
+          duos: [
+            {
+              id: "hs-duo-luci-mal",
+              code: "HS-DUO",
+              status: "СКОРО",
+              name: "Люцифер и Мальбонте",
+              role: "Двойная анкета • Оба героя в одной истории",
+              subtitle: "Два непримиримых характера, два полюса силы и одна история, в которой напряжение искрит с первого кадра.",
+              cover: "img/characters/hs-duo/1.jpg",
+              gallery: [{ src: "img/characters/hs-duo/1.jpg", caption: "Люцифер и Мальбонте — DUO" }],
+              mainGenres: ["DUO", "Тёмное фэнтези", "Slow Burn"],
+              promptFile: "files/HS_Duo_Lucifer_Malbonte_Prompt.txt",
+              about: ["Двойная ролевая анкета, рассчитанная на одновременную игру с Люцифером и Мальбонте при подключённом общем лорбуке «Секрет Небес»."]
+            }
+          ]
+        },
+
+        {
+          id: "heavens-secret-requiem",
+          category: "novels",
+          code: "VN-02",
+          status: "СКОРО",
+          eyebrow: "ВИЗУАЛЬНАЯ НОВЕЛЛА • 21+",
+          name: "Секрет Небес: Реквием",
+          tagline: "Заснеженный мир после катастрофы, закрытый отряд, тайны поместья и выживание на грани — пять героев, двойная анкета и единый лорбук.",
+          banner: "img/collections/hsr/banner.jpg",
+          mainGenres: ["Тёмное фэнтези", "Мистика", "DUO"],
+          allGenres: ["Dark Fantasy", "Post-Apocalypse", "Mystery", "Slow Burn", "DUO", "21+"],
+          sharedLore: {
+            file: "files/HSR_Lorebook.json",
+            label: "Скачать общий лорбук «Реквием» (.json)",
+            desc: "Один общий лорбук для всех пяти персонажей «Реквиема» и двойной анкеты Дмитрия и Яна."
+          },
+          video: null,
+          members: [
+            {
+              id: "hsr-cain",
+              code: "HSR-01",
+              status: "СКОРО",
+              name: "Каин",
+              role: "Крылатый бессмертный",
+              subtitle: "Загадочный, опасный и нечитаемый — ангел с собственными мотивами в рухнувшем мире.",
+              cover: "img/characters/hsr-cain/1.jpg",
+              gallery: [{ src: "img/characters/hsr-cain/1.jpg", caption: "Каин — Портрет 01" }],
+              mainGenres: ["Тёмное фэнтези", "Мистика"],
+              promptFile: "files/HSR_Cain_Prompt.txt",
+              about: ["Описание персонажа без спойлеров и файл анкеты будут добавлены при наполнении коллекции."]
+            },
+            {
+              id: "hsr-dmitry",
+              code: "HSR-02",
+              status: "СКОРО",
+              name: "Дмитрий",
+              role: "Командир отряда",
+              subtitle: "Жёсткий, собранный и привыкший держать контроль любой ценой — за ледяной дисциплиной скрыт тяжёлый груз ответственности.",
+              cover: "img/characters/hsr-dmitry/1.jpg",
+              gallery: [{ src: "img/characters/hsr-dmitry/1.jpg", caption: "Дмитрий — Портрет 01" }],
+              mainGenres: ["Триллер", "Slow Burn"],
+              promptFile: "files/HSR_Dmitry_Prompt.txt",
+              about: ["Описание персонажа без спойлеров и файл анкеты будут добавлены при наполнении коллекции."]
+            },
+            {
+              id: "hsr-yan",
+              code: "HSR-03",
+              status: "СКОРО",
+              name: "Ян",
+              role: "Охотник со шрамом",
+              subtitle: "Спокойная улыбка поверх опасного прошлого и острой интуиции выжившего.",
+              cover: "img/characters/hsr-yan/1.jpg",
+              gallery: [{ src: "img/characters/hsr-yan/1.jpg", caption: "Ян — Портрет 01" }],
+              mainGenres: ["Мистика", "Выживание"],
+              promptFile: "files/HSR_Yan_Prompt.txt",
+              about: ["Описание персонажа без спойлеров и файл анкеты будут добавлены при наполнении коллекции."]
+            },
+            {
+              id: "hsr-greg",
+              code: "HSR-04",
+              status: "СКОРО",
+              name: "Грэг",
+              role: "Боец отряда",
+              subtitle: "Надёжное плечо, живое тепло и упрямство, которое не даёт миру сломать тех, кто рядом.",
+              cover: "img/characters/hsr-greg/1.jpg",
+              gallery: [{ src: "img/characters/hsr-greg/1.jpg", caption: "Грэг — Портрет 01" }],
+              mainGenres: ["Выживание", "Романтика"],
+              promptFile: "files/HSR_Greg_Prompt.txt",
+              about: ["Описание персонажа без спойлеров и файл анкеты будут добавлены при наполнении коллекции."]
+            },
+            {
+              id: "hsr-boris",
+              code: "HSR-05",
+              status: "СКОРО",
+              name: "Борис",
+              role: "Хозяин поместья",
+              subtitle: "Аристократичная вежливость, старые стены родового дома и секреты, спрятанные под снегом.",
+              cover: "img/characters/hsr-boris/1.jpg",
+              gallery: [{ src: "img/characters/hsr-boris/1.jpg", caption: "Борис — Портрет 01" }],
+              mainGenres: ["Мистика", "Готика"],
+              promptFile: "files/HSR_Boris_Prompt.txt",
+              about: ["Описание персонажа без спойлеров и файл анкеты будут добавлены при наполнении коллекции."]
+            }
+          ],
+          duos: [
+            {
+              id: "hsr-duo-dmitry-yan",
+              code: "HSR-DUO",
+              status: "СКОРО",
+              name: "Дмитрий и Ян",
+              role: "Двойная анкета • Оба героя в одной истории",
+              subtitle: "Сталь дисциплины против опасного спокойствия — совместный сценарий в заснеженном мире «Реквиема».",
+              cover: "img/characters/hsr-duo/1.jpg",
+              gallery: [{ src: "img/characters/hsr-duo/1.jpg", caption: "Дмитрий и Ян — DUO" }],
+              mainGenres: ["DUO", "Триллер", "Slow Burn"],
+              promptFile: "files/HSR_Duo_Dmitry_Yan_Prompt.txt",
+              about: ["Двойная ролевая анкета для одновременной игры с Дмитрием и Яном при подключённом общем лорбуке «Реквием»."]
+            }
+          ]
+        },
+
+        /* --- ТВ / СЕРИАЛЫ --- */
+        {
+          id: "buffy-angel",
+          category: "series",
+          code: "TV-COL-01",
+          status: "СКОРО",
+          eyebrow: "ТВ / СЕРИАЛ • 21+",
+          name: "Баффи и Ангел",
+          tagline: "Ночной Саннидейл и дождливый Лос-Анджелес: два легендарных вампира и один общий лорбук вселенной.",
+          banner: "img/collections/buffy/banner.jpg",
+          mainGenres: ["Мистика", "Вампиры", "Slow Burn"],
+          allGenres: ["Urban Fantasy", "Vampires", "Dark Romance", "Enemies to Lovers", "21+"],
+          sharedLore: {
+            file: "files/Buffy_Angel_Lorebook.json",
+            label: "Скачать общий лорбук «Баффи / Ангел» (.json)",
+            desc: "Общий лорбук мира, правил и локаций — подходит для игры и со Спайком, и с Ангелом."
+          },
+          video: null,
+          members: [
+            {
+              id: "buffy-spike",
+              code: "BV-01",
+              status: "СКОРО",
+              name: "Спайк",
+              role: "Вампир в кожаном плаще",
+              subtitle: "Язвительный, страстный и безбашенный бунтарь с британским акцентом и упрямым сердцем.",
+              cover: "img/characters/spike/1.jpg",
+              gallery: [{ src: "img/characters/spike/1.jpg", caption: "Спайк — Портрет 01" }],
+              mainGenres: ["Мистика", "Вампиры"],
+              promptFile: "files/Spike_Prompt.txt",
+              about: ["Описание персонажа без спойлеров и файл анкеты будут добавлены при наполнении коллекции."]
+            },
+            {
+              id: "buffy-angel-char",
+              code: "BV-02",
+              status: "СКОРО",
+              name: "Ангел",
+              role: "Вампир с душой",
+              subtitle: "Мрачный ночной защитник, несущий груз прошлого и вечную борьбу с тьмой внутри себя.",
+              cover: "img/characters/angel/1.jpg",
+              gallery: [{ src: "img/characters/angel/1.jpg", caption: "Ангел — Портрет 01" }],
+              mainGenres: ["Мистика", "Вампиры"],
+              promptFile: "files/Angel_Prompt.txt",
+              about: ["Описание персонажа без спойлеров и файл анкеты будут добавлены при наполнении коллекции."]
+            }
+          ],
+          duos: []
+        },
+
+        {
+          id: "stargate-atlantis",
+          category: "series",
+          code: "TV-COL-02",
+          status: "СКОРО",
+          eyebrow: "ТВ / СЕРИАЛ • 21+",
+          name: "Звёздные врата: Атлантида",
+          tagline: "Галактика Пегас, древний город в океане, вылазки через Врата и общий лорбук экспедиции.",
+          banner: "img/collections/atlantis/banner.jpg",
+          mainGenres: ["Фантастика", "Приключения", "Выживание"],
+          allGenres: ["Sci-Fi", "Space Adventure", "Action", "Slow Burn", "21+"],
+          sharedLore: {
+            file: "files/Atlantis_Lorebook.json",
+            label: "Скачать общий лорбук «Атлантида» (.json)",
+            desc: "Общий лорбук экспедиции, галактики Пегас и угроз — подходит и для Джона Шеппарда, и для Ронона Декса."
+          },
+          video: null,
+          members: [
+            {
+              id: "sga-sheppard",
+              code: "SGA-01",
+              status: "СКОРО",
+              name: "Джон Шеппард",
+              role: "Подполковник и пилот",
+              subtitle: "Расслабленная ухмылка, острый ум, нелюбовь к приказам и умение вытащить команду из безнадёжной ситуации.",
+              cover: "img/characters/sheppard/1.jpg",
+              gallery: [{ src: "img/characters/sheppard/1.jpg", caption: "Джон Шеппард — Портрет 01" }],
+              mainGenres: ["Фантастика", "Приключения"],
+              promptFile: "files/John_Sheppard_Prompt.txt",
+              about: ["Описание персонажа без спойлеров и файл анкеты будут добавлены при наполнении коллекции."]
+            },
+            {
+              id: "sga-ronon",
+              code: "SGA-02",
+              status: "СКОРО",
+              name: "Ронон Декс",
+              role: "Воин Сатеды",
+              subtitle: "Молчаливый, верный и смертельно опасный боец, привыкший доверять действиям, а не словам.",
+              cover: "img/characters/ronon/1.jpg",
+              gallery: [{ src: "img/characters/ronon/1.jpg", caption: "Ронон Декс — Портрет 01" }],
+              mainGenres: ["Фантастика", "Выживание"],
+              promptFile: "files/Ronon_Dex_Prompt.txt",
+              about: ["Описание персонажа без спойлеров и файл анкеты будут добавлены при наполнении коллекции."]
+            }
+          ],
+          duos: []
+        }
+      ],
+
+      /* -----------------------------------------------------------------------
+         3. МОДУЛЬНЫЕ МИРЫ (отдельная вкладка «Миры»)
+         ----------------------------------------------------------------------- */
+      worlds: [
+        {
+          id: "time-wave",
+          code: "MW-01",
+          status: "LIVE",
+          eyebrow: "МОДУЛЬНЫЙ МИР • 21+",
+          name: "Волны времени",
+          tagline: "Ролевой мир по мотивам рассказа Брэдбери «И грянул гром» и «Эффекта бабочки»: одна раздавленная бабочка в мезозое — и ваш город переписывается волна за волной, пока не останется ничего.",
+          mainGenres: ["Хроно-апокалипсис", "Выживание", "Триллер"],
+          allGenres: [
+            "Chrono-Apocalypse",
+            "Survival Horror",
+            "Dark Sci-Fi",
+            "Forced Proximity",
+            "Primal Danger",
+            "Action & Thriller",
+            "21+"
+          ],
+          cover: "img/worlds/timewave/1.jpg",
+          gallery: [
+            { src: "img/worlds/timewave/1.jpg", caption: "01 — Обычный город за 3 часа до удара" },
+            { src: "img/worlds/timewave/2.jpg", caption: "02 — Переписанные улицы и джунгли" },
+            { src: "img/worlds/timewave/3.jpg", caption: "03 — Верхний ярус и эстакада «Перевал»" }
+          ],
+          files: {
+            loreFile: "files/Time_Wave_Lorebook.json",
+            loreLabel: "Лорбук (.json)",
+            loreEntriesCount: 30,
+            systemFile: "files/Time_Wave_System_Prompt.txt",
+            systemLabel: "Системный промпт (.txt)"
+          },
+          video: null,
+          about: {
+            whatIsModular: "Это готовая вселенная, в которую можно отправить любого персонажа. Берёте свою героиню + любимую карточку героя — и отправляете их в этот мир. Мир уже живёт сам — со своими локациями, жителями, кризисами и законами. Вы просто играете, а история разворачивается вокруг вас.",
+            howItStarts: [
+              "История стартует за три часа до Первой волны. Обычный день, обычный город XXI века — и вы не знаете, что в 15:00 пространство сожмётся, бетон прорастёт корнями, а по коридорам офисов побегут стаи тех, кого эволюция отменила сто миллионов лет назад.",
+              "Никто не знает, что запустило этот сбой. Темпоральные волны переписывают биосферу по жёсткому расписанию — и каждая следующая страшнее предыдущей. Улицы превращаются в заросшие охотничьи угодья, высота даёт лишь временную передышку, а в закрытом секторе города скрыта разгадка происходящего — и призрачный шанс всё остановить. Если вы успеете добраться до правды."
+            ],
+            livingFeatures: [
+              {
+                title: "Телеметрия в каждой сцене",
+                text: "День, точное время и обратный отсчёт до следующей волны — всегда перед глазами. Время идёт с каждым вашим шагом."
+              },
+              {
+                title: "Волны идут по расписанию",
+                text: "Нельзя договориться, нельзя отменить. Можно только успеть. Каждый удар отыгрывается пошагово — хроно-шок и мир, меняющийся на глазах."
+              },
+              {
+                title: "Улицы живут своей жизнью",
+                text: "Паника, мародёры, наглухо забитые шоссе и городские сумасшедшие со своими теориями. Толпа опасна: в давке у закрытых дверей можно погибнуть ничуть не медленнее, чем в пасти хищника."
+              },
+              {
+                title: "Высота — тактика, не броня",
+                text: "С некоторых пор даже верхний ярус перестанет быть безопасным. Смотрите в небо."
+              },
+              {
+                title: "Финал не выбирается из меню",
+                text: "История сама сверит, что вы успели сделать за три дня, — и ответит вашей развязкой. А для тех, кто выжил, у мира есть вторая жизнь — после финала."
+              }
+            ],
+            closingLine: "Трое суток. Череда беспощадных волн. И один шанс остановить распад реальности. Вопрос лишь в том, каким мир встретит рассвет третьего дня — и будет ли кто-то, кто его увидит."
+          },
+          npcs: [
+            {
+              name: "Рейс",
+              role: "Хладнокровный следопыт",
+              photo: "img/worlds/timewave/npc/reys.jpg",
+              desc: "Измотанный и предельно собранный полевой егерь, знающий повадки новых хищников и цену каждой ошибки на дистанции."
+            },
+            {
+              name: "Доктор Кара Лэнг",
+              role: "Хроно-физик",
+              photo: "img/worlds/timewave/npc/kara.jpg",
+              desc: "Собранная, едкая учёная в цейтноте, считающая секунды вслух и фиксирующая сдвиги реальности по приборам."
+            },
+            {
+              name: "Варг",
+              role: "Комендант эстакады «Перевал»",
+              photo: "img/worlds/timewave/npc/varg.jpg",
+              desc: "Суровый экс-безопасник, взявший под контроль укреплённый путепровод над заросшим проспектом. Мыслит жёстко и категориями ресурсов."
+            },
+            {
+              name: "Майя",
+              role: "Стилистка из элитного салона",
+              photo: "img/worlds/timewave/npc/maya.jpg",
+              desc: "На первый взгляд — ухоженная «девочка из глянца», но с твёрдой рукой, ледяным самообладанием и неожиданной кладовой городских секретов."
+            },
+            {
+              name: "Киллиан Бранд",
+              role: "Мародёр-психопат",
+              photo: "img/worlds/timewave/npc/brand.jpg",
+              desc: "Опасный хозяин нижних улиц и мастер засад, для которого случайные выжившие — лишь добыча и источник проблем."
+            }
+          ],
+          telemetryTemplate: "День <день> | <локация> | <день недели> | <дата> | <время> | ДО НОВОЙ ВОЛНЫ: <до_волны> | ВОЛНА: <волна>",
+          startCommand: "начинай игру"
+        }
+      ]
+    };
+
+    /* =========================================================================
+       ЛОГИКА ИНТЕРФЕЙСА И СТЕК НАВИГАЦИИ
+       ========================================================================= */
+    const state = {
+      activeTab: "characters",
+      activeCategory: "all",
+      activeGenre: "Все жанры",
+      searchQuery: "",
+      returnToCollectionId: null,
+      toastTimer: null
+    };
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(label || `Скопировано: ${text}`))
+          .catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(label || `Скопировано: ${text}`);
+      } catch (e) {
+        showToast("Не удалось скопировать");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderSmartImage(src, alt, iconType = "user") {
+      const iconSvg = iconType === "map"
+        ? `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>`
+        : iconType === "world"
+        ? `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>`
+        : iconType === "group"
+        ? `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`
+        : `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>`;
+
+      return `
+        <div class="img-placeholder">
+          ${iconSvg}
+          <span class="img-path-hint">${escapeHtml(src)}</span>
+        </div>
+        <img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy"
+          onload="this.previousElementSibling.style.display='none';"
+          onerror="this.style.display='none'; this.previousElementSibling.style.display='flex';" />
+      `;
+    }
+
+    function getTotalProfilesCount() {
+      let count = CATALOG_DATA.soloCharacters.length;
+      CATALOG_DATA.collections.forEach(col => {
+        count += (col.members || []).length + (col.duos || []).length;
+      });
+      return count;
+    }
+
+    /* Плашка 18+ */
+    function initAgeGate() {
+      const modal = document.getElementById("ageModal");
+      const mainBox = document.getElementById("ageGateMain");
+      const blockedBox = document.getElementById("ageGateBlocked");
+
+      const accepted = localStorage.getItem("abonent_exists_age_ok") === "1";
+      if (!accepted) {
+        modal.classList.add("open");
+        document.body.classList.add("modal-open");
+      }
+
+      document.getElementById("ageConfirmBtn").addEventListener("click", () => {
+        localStorage.setItem("abonent_exists_age_ok", "1");
+        modal.classList.remove("open");
+        document.body.classList.remove("modal-open");
+      });
+
+      document.getElementById("ageDenyBtn").addEventListener("click", () => {
+        mainBox.style.display = "none";
+        blockedBox.style.display = "block";
+      });
+
+      document.getElementById("ageBackBtn").addEventListener("click", () => {
+        blockedBox.style.display = "none";
+        mainBox.style.display = "block";
+      });
+
+      document.getElementById("reopenAgeBtn").addEventListener("click", () => {
+        blockedBox.style.display = "none";
+        mainBox.style.display = "block";
+        modal.classList.add("open");
+        document.body.classList.add("modal-open");
+      });
+    }
+
+    /* Нижняя навигация */
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.body.setAttribute("data-tab", tabName);
+
+      document.querySelectorAll(".tab-section").forEach(sec => {
+        sec.classList.toggle("active", sec.id === `tab-${tabName}`);
+      });
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.target === tabName);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* Сбор доступных жанров для текущей категории */
+    function renderGenreFilters() {
+      const wrap = document.getElementById("genreFilters");
+      const genres = new Set(["Все жанры"]);
+
+      CATALOG_DATA.soloCharacters.forEach(ch => {
+        if (state.activeCategory === "all" || ch.category === state.activeCategory) {
+          (ch.mainGenres || []).forEach(g => genres.add(g));
+        }
+      });
+
+      CATALOG_DATA.collections.forEach(col => {
+        if (state.activeCategory === "all" || col.category === state.activeCategory) {
+          (col.mainGenres || []).forEach(g => genres.add(g));
+        }
+      });
+
+      if (!genres.has(state.activeGenre)) {
+        state.activeGenre = "Все жанры";
+      }
+
+      wrap.innerHTML = Array.from(genres).map(g => `
+        <button type="button" class="filter-chip ${state.activeGenre === g ? "active" : ""}" data-genre="${escapeHtml(g)}">
+          ${escapeHtml(g)}
+        </button>
+      `).join("");
+
+      wrap.querySelectorAll(".filter-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeGenre = btn.dataset.genre;
+          renderGenreFilters();
+          renderCatalog();
+        });
+      });
+    }
+
+    /* Карточка одиночного героя */
+    function buildSoloCardHtml(ch, opts = {}) {
+      const isSoon = ch.status !== "ON";
+      const clickAttr = opts.collectionId
+        ? `data-col-member="${escapeHtml(opts.collectionId)}::${escapeHtml(ch.id)}"`
+        : `data-solo-id="${escapeHtml(ch.id)}"`;
+
+      return `
+        <article class="char-card" ${clickAttr}>
+          <div class="char-media">
+            <div class="media-badges">
+              <span class="badge-id">${escapeHtml(ch.code)}</span>
+              <span class="badge-status ${isSoon ? "soon" : ""}">• ${escapeHtml(ch.status)}</span>
+            </div>
+            ${renderSmartImage(ch.cover, ch.name, "user")}
+          </div>
+          <div class="char-body">
+            <div class="char-world-tag">${escapeHtml(opts.tagOverride || ch.worldShort || "")}</div>
+            <h3 class="char-name">${escapeHtml(ch.name)}</h3>
+            <p class="char-role">${escapeHtml(ch.role)}</p>
+            <div class="card-genres">
+              ${(ch.mainGenres || []).slice(0, 3).map(g => `<span class="genre-pill">${escapeHtml(g)}</span>`).join("")}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    /* Широкая карточка коллекции */
+    function buildCollectionCardHtml(col) {
+      const isSoon = col.status !== "ON";
+      const memberCount = (col.members || []).length;
+      const duoCount = (col.duos || []).length;
+      const countText = duoCount > 0 ? `${memberCount} ГЕРОЕВ + DUO` : `${memberCount} ГЕРОЯ`;
+
+      return `
+        <article class="collection-card" data-collection-id="${escapeHtml(col.id)}">
+          <div class="collection-media">
+            <div class="media-badges">
+              <span class="badge-id">${escapeHtml(col.code)}</span>
+              <span class="badge-status ${isSoon ? "soon" : ""}">• ${escapeHtml(countText)}</span>
+            </div>
+            ${renderSmartImage(col.banner, col.name, "group")}
+          </div>
+          <div class="collection-body">
+            <div class="collection-top-meta">
+              <span class="collection-eyebrow">${escapeHtml(col.eyebrow)}</span>
+              <span class="collection-lore-pill">ОБЩИЙ ЛОРБУК</span>
+            </div>
+            <h3 class="collection-name">${escapeHtml(col.name)}</h3>
+            <p class="collection-desc">${escapeHtml(col.tagline)}</p>
+            <div class="roster-chips">
+              ${(col.members || []).map(m => `<span class="roster-chip">${escapeHtml(m.name)}</span>`).join("")}
+              ${(col.duos || []).map(d => `<span class="roster-chip duo">DUO: ${escapeHtml(d.name)}</span>`).join("")}
+            </div>
+            <div class="card-genres">
+              ${(col.mainGenres || []).slice(0, 3).map(g => `<span class="genre-pill">${escapeHtml(g)}</span>`).join("")}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    /* Главный рендер каталога с поддержкой категорий и умного поиска внутрь коллекций */
+    function renderCatalog() {
+      const container = document.getElementById("catalogContainer");
+      const countLabel = document.getElementById("charCountLabel");
+      const totalProfiles = getTotalProfilesCount();
+      countLabel.textContent = `DOSSIER CATALOG // ${String(totalProfiles).padStart(2, "0")} АНКЕТ`;
+
+      const q = state.searchQuery.trim().toLowerCase();
+      const cat = state.activeCategory;
+      const genre = state.activeGenre;
+
+      /* Если введён поисковый запрос — показываем прямые совпадения (и одиночек, и героев внутри коллекций!) */
+      if (q) {
+        const directMatches = [];
+
+        CATALOG_DATA.soloCharacters.forEach(ch => {
+          if (cat !== "all" && ch.category !== cat) return;
+          if (genre !== "Все жанры" && !(ch.mainGenres || []).includes(genre)) return;
+          const hay = [ch.name, ch.role, ch.worldShort, ...(ch.mainGenres || []), ...(ch.allGenres || [])].join(" ").toLowerCase();
+          if (hay.includes(q)) {
+            directMatches.push(buildSoloCardHtml(ch));
+          }
+        });
+
+        CATALOG_DATA.collections.forEach(col => {
+          if (cat !== "all" && col.category !== cat) return;
+          const colMatchesText = [col.name, col.tagline, ...(col.mainGenres || [])].join(" ").toLowerCase().includes(q);
+          const allInCol = [...(col.members || []), ...(col.duos || [])];
+          allInCol.forEach(m => {
+            if (genre !== "Все жанры" && !(m.mainGenres || []).includes(genre) && !(col.mainGenres || []).includes(genre)) return;
+            const hay = [m.name, m.role, col.name, ...(m.mainGenres || [])].join(" ").toLowerCase();
+            if (hay.includes(q) || colMatchesText) {
+              directMatches.push(buildSoloCardHtml(m, {
+                collectionId: col.id,
+                tagOverride: col.name
+              }));
+            }
+          });
+        });
+
+        if (!directMatches.length) {
+          container.innerHTML = `<div class="empty-state">По запросу «${escapeHtml(state.searchQuery)}» ничего не найдено. Попробуйте сбросить фильтры.</div>`;
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="group-header">
+            <span class="group-title">НАЙДЕНО В АРХИВЕ</span>
+            <span class="group-meta">${directMatches.length}</span>
+          </div>
+          <div class="char-grid">${directMatches.join("")}</div>
+        `;
+        bindCatalogClicks(container);
+        return;
+      }
+
+      /* Обычный структурированный режим по группам */
+      const sections = [
+        { key: "originals", title: "ОРИГИНАЛЬНЫЕ ПЕРСОНАЖИ", note: "Авторские миры" },
+        { key: "novels", title: "ВИЗУАЛЬНЫЕ НОВЕЛЛЫ", note: "Коллекции с общим лорбуком" },
+        { key: "series", title: "ТВ / СЕРИАЛЫ", note: "Коллекции и герои" }
+      ];
+
+      let html = "";
+
+      sections.forEach(sec => {
+        if (cat !== "all" && cat !== sec.key) return;
+
+        const solos = CATALOG_DATA.soloCharacters.filter(ch =>
+          ch.category === sec.key &&
+          (genre === "Все жанры" || (ch.mainGenres || []).includes(genre))
+        );
+
+        const cols = CATALOG_DATA.collections.filter(col =>
+          col.category === sec.key &&
+          (genre === "Все жанры" || (col.mainGenres || []).includes(genre))
+        );
+
+        if (!solos.length && !cols.length) return;
+
+        let sectionBody = "";
+
+        if (cols.length) {
+          sectionBody += `<div class="stack-list" style="margin-bottom:${solos.length ? "13px" : "0"};">
+            ${cols.map(buildCollectionCardHtml).join("")}
+          </div>`;
+        }
+
+        if (solos.length) {
+          let soloCards = solos.map(ch => buildSoloCardHtml(ch)).join("");
+          /* Для баланса сетки в Оригиналах ставим один аккуратный слот-анонс остальных 3 героев */
+          if (sec.key === "originals" && solos.length % 2 === 1 && genre === "Все жанры") {
+            soloCards += `
+              <article class="char-card soon-card" aria-hidden="true">
+                <div class="char-media">
+                  <div class="media-badges">
+                    <span class="badge-id">OC-02..04</span>
+                    <span class="badge-status soon">• SOON</span>
+                  </div>
+                  <div class="img-placeholder">
+                    <div class="soon-plus">+</div>
+                  </div>
+                </div>
+                <div class="char-body">
+                  <div class="char-world-tag">АВТОРСКИЕ МИРЫ</div>
+                  <h3 class="char-name">Ещё 3 героя</h3>
+                  <p class="char-role">Скоро появятся в архиве</p>
+                </div>
+              </article>
+            `;
+          }
+          sectionBody += `<div class="char-grid">${soloCards}</div>`;
+        }
+
+        html += `
+          <div class="catalog-group">
+            <div class="group-header">
+              <span class="group-title">${sec.title}</span>
+              <span class="group-meta">${sec.note}</span>
+            </div>
+            ${sectionBody}
+          </div>
+        `;
+      });
+
+      if (!html) {
+        container.innerHTML = `<div class="empty-state">В этой категории нет анкет с выбранным жанром.</div>`;
+        return;
+      }
+
+      container.innerHTML = html;
+      bindCatalogClicks(container);
+    }
+
+    function bindCatalogClicks(container) {
+      container.querySelectorAll("[data-solo-id]").forEach(el => {
+        el.addEventListener("click", () => {
+          state.returnToCollectionId = null;
+          openSoloCharacterSheet(el.dataset.soloId);
+        });
+      });
+
+      container.querySelectorAll("[data-collection-id]").forEach(el => {
+        el.addEventListener("click", () => {
+          state.returnToCollectionId = null;
+          openCollectionSheet(el.dataset.collectionId);
+        });
+      });
+
+      container.querySelectorAll("[data-col-member]").forEach(el => {
+        el.addEventListener("click", () => {
+          const [colId, memberId] = el.dataset.colMember.split("::");
+          state.returnToCollectionId = null;
+          openCollectionMemberSheet(colId, memberId, false);
+        });
+      });
+    }
+
+    /* Рендер списка модульных миров */
+    function renderWorlds() {
+      const list = document.getElementById("worldList");
+      const countLabel = document.getElementById("worldCountLabel");
+      countLabel.textContent = `MODULAR WORLDS // ${String(CATALOG_DATA.worlds.length).padStart(2, "0")}`;
+
+      list.innerHTML = CATALOG_DATA.worlds.map(w => `
+        <article class="world-card" data-world-id="${escapeHtml(w.id)}">
+          <div class="world-media">
+            <div class="media-badges">
+              <span class="badge-id">${escapeHtml(w.code)}</span>
+              <span class="badge-status world">• ${escapeHtml(w.status)}</span>
+            </div>
+            ${renderSmartImage(w.cover, w.name, "world")}
+          </div>
+          <div class="world-body">
+            <div class="world-eyebrow">${escapeHtml(w.eyebrow)}</div>
+            <h3 class="world-name">${escapeHtml(w.name)}</h3>
+            <p class="world-tagline">${escapeHtml(w.tagline)}</p>
+            <div class="card-genres">
+              ${(w.mainGenres || []).slice(0, 3).map(g => `<span class="genre-pill sapphire">${escapeHtml(g)}</span>`).join("")}
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      list.querySelectorAll(".world-card").forEach(card => {
+        card.addEventListener("click", () => {
+          state.returnToCollectionId = null;
+          openWorldSheet(card.dataset.worldId);
+        });
+      });
+    }
+
+    /* Контакты */
+    function renderContacts() {
+      const c = CATALOG_DATA.contacts;
+      const box = document.getElementById("contactsCard");
+      const extras = [];
+      if (c.instagramUrl) {
+        extras.push(`<a class="btn btn-ghost btn-sm" href="${escapeHtml(c.instagramUrl)}" target="_blank" rel="noopener noreferrer">Instagram ↗</a>`);
+      }
+      if (c.tiktokUrl) {
+        extras.push(`<a class="btn btn-ghost btn-sm" href="${escapeHtml(c.tiktokUrl)}" target="_blank" rel="noopener noreferrer">TikTok ↗</a>`);
+      }
+
+      box.innerHTML = `
+        <div class="section-eyebrow" style="color:var(--dawn); margin-bottom:4px;">TELEGRAM-КАНАЛ АВТОРА</div>
+        <h3 class="guide-h3">${escapeHtml(c.channelTitle)}</h3>
+        <p class="guide-text">${escapeHtml(c.description)}</p>
+        <a class="btn btn-outline-dawn" href="${escapeHtml(c.telegramUrl)}" target="_blank" rel="noopener noreferrer">
+          Перейти в канал ${escapeHtml(c.telegramLabel)} ↗
+        </a>
+        ${extras.length ? `<div class="btn-row" style="margin-top:10px; margin-bottom:0;">${extras.join("")}</div>` : ""}
+      `;
+    }
+
+    /* ==================== ШТОРКА КОЛЛЕКЦИИ ==================== */
+    function openCollectionSheet(collectionId) {
+      const col = CATALOG_DATA.collections.find(x => x.id === collectionId);
+      if (!col) return;
+
+      state.returnToCollectionId = null;
+      const sheet = document.getElementById("detailSheet");
+      const content = document.getElementById("sheetContent");
+      document.getElementById("sheetBackLabel").textContent = "В каталог";
+      document.getElementById("sheetCode").textContent = `${col.code} • КОЛЛЕКЦИЯ`;
+
+      const duosHtml = (col.duos && col.duos.length) ? `
+        <div class="group-header" style="margin-top:22px;">
+          <span class="group-title" style="color:#F4DCF3;">ДВОЙНЫЕ АНКЕТЫ (DUO)</span>
+          <span class="group-meta">2 героя сразу</span>
+        </div>
+        <div class="stack-list">
+          ${col.duos.map(d => `
+            <article class="duo-card" data-open-member="${escapeHtml(d.id)}">
+              <div class="duo-media">
+                <div class="media-badges">
+                  <span class="badge-id">${escapeHtml(d.code)}</span>
+                  <span class="badge-duo">DUO • 2 ГЕРОЯ</span>
+                </div>
+                ${renderSmartImage(d.cover, d.name, "group")}
+              </div>
+              <div class="duo-body">
+                <div class="char-world-tag" style="color:var(--dawn);">${escapeHtml(col.name)} • ${escapeHtml(d.status)}</div>
+                <h3 class="char-name" style="font-size:24px;">${escapeHtml(d.name)}</h3>
+                <p class="char-role" style="margin-bottom:8px;">${escapeHtml(d.subtitle)}</p>
+                <div class="card-genres">
+                  ${(d.mainGenres || []).map(g => `<span class="genre-pill">${escapeHtml(g)}</span>`).join("")}
+                </div>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      ` : "";
+
+      content.innerHTML = `
+        <div class="gallery-stage landscape" id="colBannerStage">
+          <div class="gallery-zoom-hint">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+          </div>
+          <div class="gallery-caption">${escapeHtml(col.name)}</div>
+          ${renderSmartImage(col.banner, col.name, "group")}
+        </div>
+
+        <p class="section-eyebrow" style="color:var(--periwinkle);">${escapeHtml(col.eyebrow)}</p>
+        <h2 class="detail-name">${escapeHtml(col.name)}</h2>
+        <p class="detail-sub">${escapeHtml(col.tagline)}</p>
+
+        <div class="tags-cloud">
+          ${(col.allGenres || []).map(t => `<span class="tag-mini">${escapeHtml(t)}</span>`).join("")}
+        </div>
+
+        ${col.sharedLore ? `
+          <div class="shared-lore-box">
+            <div class="shared-lore-kicker">ОБЩИЙ ЛОРБУК КОЛЛЕКЦИИ</div>
+            <h3 class="shared-lore-title">Один файл для всех героев</h3>
+            <p class="shared-lore-desc">${escapeHtml(col.sharedLore.desc)}</p>
+            <a class="btn btn-sapphire" href="${escapeHtml(col.sharedLore.file)}" download data-dl-toast="Общий лорбук (.json) — импортируйте в /lore → «📚 Загрузить книгу»">
+              ↓ ${escapeHtml(col.sharedLore.label)}
+            </a>
+            <div class="upload-memo world-memo" style="margin-top:10px; margin-bottom:0;">
+              Импортируй один раз в <button type="button" class="cmd-chip sapphire" data-copy="/lore">/lore</button> → <strong>«📚 Загрузить книгу»</strong>, а затем выбери нужную анкету героя ниже.
+            </div>
+          </div>
+        ` : ""}
+
+        <div class="group-header">
+          <span class="group-title">ГЕРОИ КОЛЛЕКЦИИ</span>
+          <span class="group-meta">${(col.members || []).length} анкет</span>
+        </div>
+
+        <div class="char-grid">
+          ${(col.members || []).map(m => `
+            <article class="char-card" data-open-member="${escapeHtml(m.id)}">
+              <div class="char-media">
+                <div class="media-badges">
+                  <span class="badge-id">${escapeHtml(m.code)}</span>
+                  <span class="badge-status ${m.status !== "ON" ? "soon" : ""}">• ${escapeHtml(m.status)}</span>
+                </div>
+                ${renderSmartImage(m.cover, m.name, "user")}
+              </div>
+              <div class="char-body">
+                <div class="char-world-tag">${escapeHtml(col.name)}</div>
+                <h3 class="char-name">${escapeHtml(m.name)}</h3>
+                <p class="char-role">${escapeHtml(m.role)}</p>
+                <div class="card-genres">
+                  ${(m.mainGenres || []).slice(0, 2).map(g => `<span class="genre-pill">${escapeHtml(g)}</span>`).join("")}
+                </div>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+
+        ${duosHtml}
+      `;
+
+      document.getElementById("colBannerStage").addEventListener("click", () => {
+        openLightbox(col.banner, col.name);
+      });
+
+      content.querySelectorAll("[data-open-member]").forEach(card => {
+        card.addEventListener("click", () => {
+          openCollectionMemberSheet(col.id, card.dataset.openMember, true);
+        });
+      });
+
+      bindSheetInteractions(content);
+
+      sheet.classList.add("open");
+      sheet.scrollTop = 0;
+      document.body.classList.add("modal-open");
+    }
+
+    /* ==================== ШТОРКА ГЕРОЯ ИЗ КОЛЛЕКЦИИ ==================== */
+    function openCollectionMemberSheet(collectionId, memberId, cameFromCollection) {
+      const col = CATALOG_DATA.collections.find(x => x.id === collectionId);
+      if (!col) return;
+      const member = [...(col.members || []), ...(col.duos || [])].find(m => m.id === memberId);
+      if (!member) return;
+
+      const isDuo = (col.duos || []).some(d => d.id === memberId);
+      state.returnToCollectionId = cameFromCollection ? collectionId : null;
+
+      const sheet = document.getElementById("detailSheet");
+      const content = document.getElementById("sheetContent");
+      document.getElementById("sheetBackLabel").textContent = cameFromCollection ? `К «${col.name}»` : "В каталог";
+      document.getElementById("sheetCode").textContent = `${member.code} • ${col.name}`;
+
+      const gallery = member.gallery && member.gallery.length ? member.gallery : [{ src: member.cover, caption: member.name }];
+      const hasMultipleFrames = gallery.length > 1;
+
+      content.innerHTML = `
+        <div class="gallery-stage ${isDuo ? "landscape" : ""}" id="memberGalleryStage"></div>
+        ${hasMultipleFrames ? `
+          <div class="gallery-dots" id="memberGalleryDots">
+            ${gallery.map((g, i) => `
+              <button type="button" class="frame-btn ${i === 0 ? "active" : ""}" data-frame="${i}">0${i + 1}</button>
+            `).join("")}
+          </div>
+        ` : ""}
+
+        ${member.epigraph ? `<blockquote class="epigraph">${escapeHtml(member.epigraph)}</blockquote>` : ""}
+        <p class="section-eyebrow" style="color:${isDuo ? "var(--dawn)" : "var(--periwinkle)"};">
+          ${escapeHtml(col.name)} ${isDuo ? "• DUO (2 ГЕРОЯ)" : "• " + escapeHtml(member.status)}
+        </p>
+        <h2 class="detail-name">${escapeHtml(member.name)}</h2>
+        <p class="detail-sub">${escapeHtml(member.subtitle || member.role)}</p>
+
+        <div class="tags-cloud">
+          ${(member.mainGenres || []).map(t => `<span class="tag-mini">${escapeHtml(t)}</span>`).join("")}
+        </div>
+
+        <div class="btn-row ${col.sharedLore ? "" : "single"}">
+          <a class="btn btn-periwinkle" href="${escapeHtml(member.promptFile)}" download data-dl-toast="Анкета (.txt) — загрузите в /settings → «📝 Промпт»">
+            ↓ Анкета (.txt)
+          </a>
+          ${col.sharedLore ? `
+            <a class="btn btn-outline-sapphire" href="${escapeHtml(col.sharedLore.file)}" download data-dl-toast="Общий лорбук (.json) — загрузите в /lore → «📚 Загрузить книгу»">
+              ↓ Общий лорбук
+            </a>
+          ` : ""}
+        </div>
+
+        <div class="upload-memo">
+          <div class="upload-memo-title">Куда загрузить файлы в Limerence:</div>
+          <div class="upload-memo-line">
+            1. Загрузи анкету в <button type="button" class="cmd-chip" data-copy="/settings">/settings</button> → <strong>«📝 Промпт»</strong>.
+          </div>
+          ${col.sharedLore ? `
+            <div class="upload-memo-line">
+              2. Импортируй общий <code>лорбук.json</code> коллекции в <button type="button" class="cmd-chip sapphire" data-copy="/lore">/lore</button> → <strong>«📚 Загрузить книгу»</strong>.
+            </div>
+          ` : ""}
+        </div>
+
+        <div class="lore-block">
+          <h4>О персонаже</h4>
+          ${(member.about || ["Описание скоро появится."]).map(p => `<p>${escapeHtml(p)}</p>`).join("")}
+        </div>
+
+        ${!cameFromCollection ? `
+          <button type="button" class="btn btn-ghost" id="jumpToParentColBtn" style="margin-top:6px;">
+            Открыть всю коллекцию «${escapeHtml(col.name)}» →
+          </button>
+        ` : ""}
+      `;
+
+      const stage = document.getElementById("memberGalleryStage");
+      function renderFrame(idx) {
+        const item = gallery[idx];
+        stage.innerHTML = `
+          <div class="gallery-zoom-hint">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+          </div>
+          <div class="gallery-caption">${escapeHtml(item.caption)}</div>
+          ${renderSmartImage(item.src, item.caption, isDuo ? "group" : "user")}
+        `;
+        stage.onclick = () => openLightbox(item.src, item.caption);
+
+        if (hasMultipleFrames) {
+          content.querySelectorAll("#memberGalleryDots .frame-btn").forEach((btn, i) => {
+            btn.classList.toggle("active", i === idx);
+          });
+        }
+      }
+      renderFrame(0);
+
+      if (hasMultipleFrames) {
+        content.querySelectorAll("#memberGalleryDots .frame-btn").forEach(btn => {
+          btn.addEventListener("click", () => renderFrame(Number(btn.dataset.frame)));
+        });
+      }
+
+      const jumpBtn = document.getElementById("jumpToParentColBtn");
+      if (jumpBtn) {
+        jumpBtn.addEventListener("click", () => openCollectionSheet(col.id));
+      }
+
+      bindSheetInteractions(content);
+
+      sheet.classList.add("open");
+      sheet.scrollTop = 0;
+      document.body.classList.add("modal-open");
+    }
+
+    /* ==================== ШТОРКА СОЛЬНОГО ПЕРСОНАЖА ==================== */
+    function openSoloCharacterSheet(charId) {
+      const ch = CATALOG_DATA.soloCharacters.find(x => x.id === charId);
+      if (!ch) return;
+
+      state.returnToCollectionId = null;
+      const sheet = document.getElementById("detailSheet");
+      const content = document.getElementById("sheetContent");
+      document.getElementById("sheetBackLabel").textContent = "В каталог";
+      document.getElementById("sheetCode").textContent = `${ch.code} • ${ch.worldShort}`;
+
+      const gallery = ch.gallery && ch.gallery.length ? ch.gallery : [{ src: ch.cover, caption: ch.name }];
+      const hasMultipleFrames = gallery.length > 1;
+      const hasNpcOrRoles = (ch.npcGroups && ch.npcGroups.length) || (ch.playerRoles && ch.playerRoles.length);
+
+      const renderVideoBlock = ch.video ? `
+        <div class="video-teaser-plate" id="videoPlate">
+          <div class="video-plate-header" id="videoPlateToggle">
+            <div class="video-plate-left">
+              <div class="play-orb">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="7 4 20 12 7 20 7 4"></polygon>
+                </svg>
+              </div>
+              <div>
+                <div class="video-plate-kicker">ВИДЕО-ТИЗЕР</div>
+                <div class="video-plate-title">${escapeHtml(ch.video.title)}</div>
+              </div>
+            </div>
+            <span class="video-plate-toggle" id="videoToggleLabel">Смотреть</span>
+          </div>
+          <div class="video-player-wrap" id="videoPlayerWrap">
+            <video id="teaserVideoEl" controls playsinline preload="none" poster="${escapeHtml(ch.video.poster || "")}">
+              <source src="${escapeHtml(ch.video.src)}" type="video/mp4" />
+            </video>
+            <div class="video-fallback" id="videoFallback">
+              Видео ещё не загружено на GitHub.<br /><br />
+              Положите MP4-ролик (до 25 МБ) по пути:<br />
+              <code style="color:#DDD7FF;">${escapeHtml(ch.video.src)}</code>
+            </div>
+          </div>
+        </div>
+      ` : "";
+
+      const dossierHtml = `
+        <div class="lore-block">
+          <h4>О персонаже</h4>
+          ${(ch.dossier.aboutChar || []).map(p => `<p>${escapeHtml(p)}</p>`).join("")}
+        </div>
+
+        ${ch.dossier.worldTitle ? `
+          <div class="lore-block">
+            <h4>${escapeHtml(ch.dossier.worldTitle)}</h4>
+            ${ch.dossier.worldMap ? `
+              <div class="map-slot" data-lightbox-src="${escapeHtml(ch.dossier.worldMap.src)}" data-lightbox-cap="${escapeHtml(ch.dossier.worldMap.caption)}">
+                <div class="gallery-zoom-hint">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                </div>
+                <div class="gallery-caption">${escapeHtml(ch.dossier.worldMap.caption)}</div>
+                ${renderSmartImage(ch.dossier.worldMap.src, ch.dossier.worldMap.caption, "map")}
+              </div>
+            ` : ""}
+            ${(ch.dossier.worldText || []).map(p => `<p>${escapeHtml(p)}</p>`).join("")}
+          </div>
+        ` : ""}
+
+        ${ch.dossier.mysteryTitle ? `
+          <div class="lore-block">
+            <h4>${escapeHtml(ch.dossier.mysteryTitle)}</h4>
+            ${(ch.dossier.mysteryText || []).map(p => `<p>${escapeHtml(p)}</p>`).join("")}
+          </div>
+        ` : ""}
+
+        ${ch.dossier.gameplayHighlights ? `
+          <div class="lore-block">
+            <h4>Что ждёт в игре</h4>
+            <ul class="feature-list">
+              ${ch.dossier.gameplayHighlights.map(item => `
+                <li><strong>${escapeHtml(item.title)}.</strong> ${escapeHtml(item.text)}</li>
+              `).join("")}
+            </ul>
+            ${ch.dossier.closingLine ? `
+              <p style="margin-top:12px; color:#DDD7FF; font-family:var(--font-serif); font-size:17px; font-style:italic;">
+                ${escapeHtml(ch.dossier.closingLine)}
+              </p>
+            ` : ""}
+          </div>
+        ` : ""}
+      `;
+
+      content.innerHTML = `
+        <div class="gallery-stage" id="charGalleryStage"></div>
+        ${hasMultipleFrames ? `
+          <div class="gallery-dots" id="charGalleryDots">
+            ${gallery.map((g, i) => `
+              <button type="button" class="frame-btn ${i === 0 ? "active" : ""}" data-frame="${i}">0${i + 1}</button>
+            `).join("")}
+          </div>
+        ` : ""}
+
+        ${ch.epigraph ? `<blockquote class="epigraph">${escapeHtml(ch.epigraph)}</blockquote>` : ""}
+        <h2 class="detail-name">${escapeHtml(ch.name)}</h2>
+        <p class="detail-sub">${escapeHtml(ch.subtitle)}</p>
+
+        <div class="tags-cloud">
+          ${(ch.allGenres || []).map(t => `<span class="tag-mini">${escapeHtml(t)}</span>`).join("")}
+        </div>
+
+        <div class="btn-row ${ch.files.loreFile ? "" : "single"}">
+          <a class="btn btn-periwinkle" href="${escapeHtml(ch.files.promptFile)}" download data-dl-toast="Анкета (.txt) — загрузите в /settings → «📝 Промпт»">
+            ↓ ${escapeHtml(ch.files.promptLabel)}
+          </a>
+          ${ch.files.loreFile ? `
+            <a class="btn btn-outline-sapphire" href="${escapeHtml(ch.files.loreFile)}" download data-dl-toast="Лорбук (.json) — загрузите в /lore → «📚 Загрузить книгу»">
+              ↓ ${escapeHtml(ch.files.loreLabel)}
+            </a>
+          ` : ""}
+        </div>
+
+        <div class="upload-memo">
+          <div class="upload-memo-title">Куда загрузить файлы в Limerence${ch.files.loreEntriesCount ? ` (${ch.files.loreEntriesCount} записей в лорбуке)` : ""}:</div>
+          <div class="upload-memo-line">
+            1. Загрузи файл анкеты в <button type="button" class="cmd-chip" data-copy="/settings">/settings</button> → <strong>«📝 Промпт»</strong>.
+          </div>
+          ${ch.files.loreFile ? `
+            <div class="upload-memo-line">
+              2. Импортируй <code>лорбук.json</code> в <button type="button" class="cmd-chip sapphire" data-copy="/lore">/lore</button> → <strong>«📚 Загрузить книгу»</strong>.
+            </div>
+          ` : ""}
+        </div>
+
+        ${hasNpcOrRoles ? `
+          <div class="subtabs">
+            <button type="button" class="subtab-btn active" data-sub="dossier">Досье и мир</button>
+            <button type="button" class="subtab-btn" data-sub="npcs">Обитатели</button>
+            <button type="button" class="subtab-btn" data-sub="roles">Кем быть?</button>
+          </div>
+
+          <div class="subpanel active" id="sub-dossier">${dossierHtml}</div>
+
+          <div class="subpanel" id="sub-npcs">
+            ${(ch.npcGroups || []).map(group => `
+              <div class="npc-group-title">${escapeHtml(group.title)}</div>
+              <div class="npc-list">
+                ${group.items.map(npc => `
+                  <div class="npc-card">
+                    <div class="npc-photo" data-lightbox-src="${escapeHtml(npc.photo)}" data-lightbox-cap="${escapeHtml(npc.name)} — ${escapeHtml(npc.role)}">
+                      ${renderSmartImage(npc.photo, npc.name, "user")}
+                    </div>
+                    <div class="npc-info">
+                      <h5 class="npc-name">${escapeHtml(npc.name)}</h5>
+                      <div class="npc-role">${escapeHtml(npc.role)}</div>
+                      <p class="npc-desc">${escapeHtml(npc.desc)}</p>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="subpanel" id="sub-roles">
+            <p class="guide-text" style="margin-bottom:12px;">
+              История полностью открыта для вашего выбора. Если не знаете, с чего начать — можно взять одну из этих завязок:
+            </p>
+            ${(ch.playerRoles || []).map(r => `
+              <div class="role-card">
+                <h5>${escapeHtml(r.title)}</h5>
+                <p>${escapeHtml(r.desc)}</p>
+                <button type="button" class="btn btn-outline-periwinkle btn-sm" data-copy="${escapeHtml(r.copyText)}" data-copy-msg="Завязка скопирована!">
+                  Скопировать идею старта
+                </button>
+              </div>
+            `).join("")}
+          </div>
+        ` : dossierHtml}
+
+        ${renderVideoBlock}
+      `;
+
+      const stage = document.getElementById("charGalleryStage");
+      function renderFrame(idx) {
+        const item = gallery[idx];
+        stage.innerHTML = `
+          <div class="gallery-zoom-hint">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+          </div>
+          <div class="gallery-caption">${escapeHtml(item.caption)}</div>
+          ${renderSmartImage(item.src, item.caption, "user")}
+        `;
+        stage.onclick = () => openLightbox(item.src, item.caption);
+
+        if (hasMultipleFrames) {
+          content.querySelectorAll("#charGalleryDots .frame-btn").forEach((btn, i) => {
+            btn.classList.toggle("active", i === idx);
+          });
+        }
+      }
+      renderFrame(0);
+
+      if (hasMultipleFrames) {
+        content.querySelectorAll("#charGalleryDots .frame-btn").forEach(btn => {
+          btn.addEventListener("click", () => renderFrame(Number(btn.dataset.frame)));
+        });
+      }
+
+      bindSheetInteractions(content);
+      bindVideoPlate(content);
+
+      sheet.classList.add("open");
+      sheet.scrollTop = 0;
+      document.body.classList.add("modal-open");
+    }
+
+    /* ==================== ШТОРКА МОДУЛЬНОГО МИРА ==================== */
+    function openWorldSheet(worldId) {
+      const w = CATALOG_DATA.worlds.find(x => x.id === worldId);
+      if (!w) return;
+
+      state.returnToCollectionId = null;
+      const sheet = document.getElementById("detailSheet");
+      const content = document.getElementById("sheetContent");
+      document.getElementById("sheetBackLabel").textContent = "К мирам";
+      document.getElementById("sheetCode").textContent = `${w.code} • MODULAR WORLD`;
+
+      const renderVideoBlock = w.video ? `
+        <div class="video-teaser-plate world-video" id="videoPlate">
+          <div class="video-plate-header" id="videoPlateToggle">
+            <div class="video-plate-left">
+              <div class="play-orb">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="7 4 20 12 7 20 7 4"></polygon>
+                </svg>
+              </div>
+              <div>
+                <div class="video-plate-kicker">ВИДЕО-ТИЗЕР МИРА</div>
+                <div class="video-plate-title">${escapeHtml(w.video.title)}</div>
+              </div>
+            </div>
+            <span class="video-plate-toggle" id="videoToggleLabel">Смотреть</span>
+          </div>
+          <div class="video-player-wrap" id="videoPlayerWrap">
+            <video id="teaserVideoEl" controls playsinline preload="none" poster="${escapeHtml(w.video.poster || "")}">
+              <source src="${escapeHtml(w.video.src)}" type="video/mp4" />
+            </video>
+            <div class="video-fallback" id="videoFallback">
+              Видео ещё не загружено на GitHub.<br /><br />
+              Положите MP4-ролик (до 25 МБ) по пути:<br />
+              <code style="color:#C7DCFF;">${escapeHtml(w.video.src)}</code>
+            </div>
+          </div>
+        </div>
+      ` : "";
+
+      content.innerHTML = `
+        <div class="gallery-stage landscape" id="worldGalleryStage"></div>
+        <div class="gallery-dots" id="worldGalleryDots">
+          ${w.gallery.map((g, i) => `
+            <button type="button" class="frame-btn world-frame ${i === 0 ? "active" : ""}" data-frame="${i}">
+              0${i + 1}
+            </button>
+          `).join("")}
+        </div>
+
+        <h2 class="detail-name">${escapeHtml(w.name)}</h2>
+        <p class="detail-sub">${escapeHtml(w.tagline)}</p>
+
+        <div class="tags-cloud">
+          ${w.allGenres.map(t => `<span class="tag-mini">${escapeHtml(t)}</span>`).join("")}
+        </div>
+
+        <div class="btn-row">
+          <a class="btn btn-sapphire" href="${escapeHtml(w.files.loreFile)}" download data-dl-toast="Лорбук (.json) — загрузите в /lore → «📚 Загрузить книгу»">
+            ↓ ${escapeHtml(w.files.loreLabel)}
+          </a>
+          <a class="btn btn-outline-periwinkle" href="${escapeHtml(w.files.systemFile)}" download data-dl-toast="Системный промпт (.txt) — загрузите при желании в /settings">
+            ↓ ${escapeHtml(w.files.systemLabel)}
+          </a>
+        </div>
+
+        <div class="upload-memo world-memo">
+          <div class="upload-memo-title">Куда загрузить файлы в Limerence (${w.files.loreEntriesCount} записей):</div>
+          <div class="upload-memo-line">
+            1. Импортируй <code>лорбук.json</code> в <button type="button" class="cmd-chip sapphire" data-copy="/lore">/lore</button> → <strong>«📚 Загрузить книгу»</strong>.
+          </div>
+          <div class="upload-memo-line">
+            2. Загрузи анкету любого героя в <button type="button" class="cmd-chip" data-copy="/settings">/settings</button> → <strong>«📝 Промпт»</strong> (и при желании добавь системный промпт мира).
+          </div>
+          <div class="upload-memo-line">
+            3. Напиши боту: <button type="button" class="cmd-chip sapphire" data-copy="${escapeHtml(w.startCommand)}">${escapeHtml(w.startCommand)}</button>
+          </div>
+        </div>
+
+        <div class="subtabs">
+          <button type="button" class="subtab-btn world-subtab active" data-sub="world-about">О мире</button>
+          <button type="button" class="subtab-btn world-subtab" data-sub="world-npcs">Обитатели</button>
+          <button type="button" class="subtab-btn world-subtab" data-sub="world-start">Как запустить</button>
+        </div>
+
+        <div class="subpanel active" id="sub-world-about">
+          <div class="lore-block">
+            <h4>Что такое модульный мир?</h4>
+            <p>${escapeHtml(w.about.whatIsModular)}</p>
+          </div>
+
+          <div class="lore-block">
+            <h4>С чего всё начнётся?</h4>
+            ${w.about.howItStarts.map(p => `<p>${escapeHtml(p)}</p>`).join("")}
+          </div>
+
+          <div class="lore-block">
+            <h4>Что делает этот мир живым</h4>
+            <ul class="feature-list sapphire-list">
+              ${w.about.livingFeatures.map(f => `
+                <li><strong>${escapeHtml(f.title)}.</strong> ${escapeHtml(f.text)}</li>
+              `).join("")}
+            </ul>
+            <p style="margin-top:12px; color:#CFE0FF; font-family:var(--font-serif); font-size:17px; font-style:italic;">
+              ${escapeHtml(w.about.closingLine)}
+            </p>
+          </div>
+        </div>
+
+        <div class="subpanel" id="sub-world-npcs">
+          <div class="npc-group-title sapphire">Ключевые жители города</div>
+          <div class="npc-list">
+            ${w.npcs.map(npc => `
+              <div class="npc-card">
+                <div class="npc-photo" data-lightbox-src="${escapeHtml(npc.photo)}" data-lightbox-cap="${escapeHtml(npc.name)} — ${escapeHtml(npc.role)}">
+                  ${renderSmartImage(npc.photo, npc.name, "user")}
+                </div>
+                <div class="npc-info">
+                  <h5 class="npc-name">${escapeHtml(npc.name)}</h5>
+                  <div class="npc-role sapphire">${escapeHtml(npc.role)}</div>
+                  <p class="npc-desc">${escapeHtml(npc.desc)}</p>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+          <p class="guide-text" style="margin-top:12px; text-align:center;">
+            Можно свободно добавлять своих NPC прямо по ходу истории.
+          </p>
+        </div>
+
+        <div class="subpanel" id="sub-world-start">
+          <div class="lore-block">
+            <h4>Как начать игру</h4>
+            <div class="steps-list" style="margin-top:8px;">
+              <div class="step-item">
+                <span class="step-num" style="color:var(--sapphire); background:var(--sapphire-soft);">01</span>
+                <div class="step-body">
+                  Скачайте лорбук и импортируйте его в свой чат: откройте
+                  <button type="button" class="cmd-chip sapphire" data-copy="/lore">/lore</button> → <strong>«📚 Загрузить книгу»</strong> и отправьте <code>.json</code>.
+                </div>
+              </div>
+              <div class="step-item">
+                <span class="step-num" style="color:var(--sapphire); background:var(--sapphire-soft);">02</span>
+                <div class="step-body">
+                  Загрузите промпт любого вашего персонажа (в <button type="button" class="cmd-chip" data-copy="/settings">/settings</button> → <strong>«📝 Промпт»</strong>) и опишите свою героиню. Если нет своего системного стиля — подключите системный промпт мира.
+                </div>
+              </div>
+              <div class="step-item">
+                <span class="step-num" style="color:var(--sapphire); background:var(--sapphire-soft);">03</span>
+                <div class="step-body">
+                  В лорбук уже вшита динамическая телеметрия, которая сама ведёт таймер в первой строке каждого ответа:
+                  <div class="telemetry-box">${escapeHtml(w.telemetryTemplate)}</div>
+                </div>
+              </div>
+              <div class="step-item">
+                <span class="step-num" style="color:var(--sapphire); background:var(--sapphire-soft);">04</span>
+                <div class="step-body">
+                  Напишите боту <strong>«начинай игру»</strong> — пролог запустится сам. Первый удар — в 15:00. У вас три часа мирной жизни.
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-sapphire" style="margin-top:14px;" data-copy="${escapeHtml(w.startCommand)}" data-copy-msg="Команда «начинай игру» скопирована!">
+              Скопировать команду: «${escapeHtml(w.startCommand)}»
+            </button>
+          </div>
+        </div>
+
+        ${renderVideoBlock}
+      `;
+
+      const stage = document.getElementById("worldGalleryStage");
+      function renderWorldFrame(idx) {
+        const item = w.gallery[idx];
+        stage.innerHTML = `
+          <div class="gallery-zoom-hint">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+          </div>
+          <div class="gallery-caption">${escapeHtml(item.caption)}</div>
+          ${renderSmartImage(item.src, item.caption, "world")}
+        `;
+        stage.onclick = () => openLightbox(item.src, item.caption);
+
+        content.querySelectorAll("#worldGalleryDots .frame-btn").forEach((btn, i) => {
+          btn.classList.toggle("active", i === idx);
+        });
+      }
+      renderWorldFrame(0);
+
+      content.querySelectorAll("#worldGalleryDots .frame-btn").forEach(btn => {
+        btn.addEventListener("click", () => renderWorldFrame(Number(btn.dataset.frame)));
+      });
+
+      bindSheetInteractions(content);
+      bindVideoPlate(content);
+
+      sheet.classList.add("open");
+      sheet.scrollTop = 0;
+      document.body.classList.add("modal-open");
+    }
+
+    function bindSheetInteractions(container) {
+      container.querySelectorAll(".subtab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const targetId = `sub-${btn.dataset.sub}`;
+          container.querySelectorAll(".subtab-btn").forEach(b => b.classList.toggle("active", b === btn));
+          container.querySelectorAll(".subpanel").forEach(p => p.classList.toggle("active", p.id === targetId));
+        });
+      });
+
+      container.querySelectorAll("[data-lightbox-src]").forEach(el => {
+        el.addEventListener("click", () => openLightbox(el.dataset.lightboxSrc, el.dataset.lightboxCap));
+      });
+
+      container.querySelectorAll("[data-dl-toast]").forEach(a => {
+        a.addEventListener("click", () => showToast(a.dataset.dlToast));
+      });
+    }
+
+    function bindVideoPlate(container) {
+      const toggle = container.querySelector("#videoPlateToggle");
+      const wrap = container.querySelector("#videoPlayerWrap");
+      const label = container.querySelector("#videoToggleLabel");
+      const videoEl = container.querySelector("#teaserVideoEl");
+      const fallback = container.querySelector("#videoFallback");
+
+      if (!toggle || !wrap || !videoEl) return;
+
+      videoEl.addEventListener("error", () => {
+        videoEl.style.display = "none";
+        fallback.style.display = "block";
+      });
+
+      const sourceEl = videoEl.querySelector("source");
+      if (sourceEl) {
+        sourceEl.addEventListener("error", () => {
+          videoEl.style.display = "none";
+          fallback.style.display = "block";
+        });
+      }
+
+      toggle.addEventListener("click", () => {
+        const isOpen = wrap.classList.toggle("open");
+        label.textContent = isOpen ? "Свернуть" : "Смотреть";
+        if (!isOpen && !videoEl.paused) {
+          videoEl.pause();
+        }
+      });
+    }
+
+    function handleSheetBack() {
+      const sheet = document.getElementById("detailSheet");
+      const vid = sheet.querySelector("video");
+      if (vid && !vid.paused) vid.pause();
+
+      if (state.returnToCollectionId) {
+        const parentId = state.returnToCollectionId;
+        state.returnToCollectionId = null;
+        openCollectionSheet(parentId);
+        return;
+      }
+
+      sheet.classList.remove("open");
+      document.body.classList.remove("modal-open");
+    }
+
+    /* Лайтбокс */
+    function openLightbox(src, caption) {
+      const lb = document.getElementById("lightbox");
+      const img = document.getElementById("lightboxImg");
+      const fb = document.getElementById("lightboxFallback");
+      const fbPath = document.getElementById("lightboxFallbackPath");
+      const cap = document.getElementById("lightboxCaption");
+      const pathEl = document.getElementById("lightboxPath");
+
+      img.style.display = "block";
+      fb.style.display = "none";
+      img.src = src;
+      img.alt = caption || "";
+      cap.textContent = caption || "";
+      pathEl.textContent = src;
+      fbPath.textContent = src;
+
+      img.onerror = () => {
+        img.style.display = "none";
+        fb.style.display = "block";
+      };
+
+      lb.classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    /* Глобальное копирование */
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-copy]");
+      if (!btn) return;
+      copyText(btn.dataset.copy, btn.dataset.copyMsg || `Скопировано: ${btn.dataset.copy}`);
+    });
+
+    /* Инициализация */
+    document.addEventListener("DOMContentLoaded", () => {
+      initAgeGate();
+      renderGenreFilters();
+      renderCatalog();
+      renderWorlds();
+      renderContacts();
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.target));
+      });
+
+      document.querySelectorAll("#categoryBar .cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeCategory = btn.dataset.cat;
+          document.querySelectorAll("#categoryBar .cat-btn").forEach(b => b.classList.toggle("active", b === btn));
+          renderGenreFilters();
+          renderCatalog();
+        });
+      });
+
+      document.getElementById("charSearch").addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        renderCatalog();
+      });
+
+      document.getElementById("closeSheetBtn").addEventListener("click", handleSheetBack);
+      document.getElementById("closeLightboxBtn").addEventListener("click", closeLightbox);
+      document.getElementById("lightbox").addEventListener("click", (e) => {
+        if (e.target.id === "lightbox") closeLightbox();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (document.getElementById("lightbox").classList.contains("open")) {
+            closeLightbox();
+          } else if (document.getElementById("detailSheet").classList.contains("open")) {
+            handleSheetBack();
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
