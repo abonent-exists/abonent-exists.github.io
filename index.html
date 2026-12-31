@@ -471,6 +471,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       display: block;
     }
 
@@ -510,6 +511,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       display: block;
     }
 
@@ -615,6 +617,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       display: block;
     }
 
@@ -1257,7 +1260,10 @@
     .gallery-stage {
       position: relative;
       width: 100%;
-      aspect-ratio: 3 / 4;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       background: linear-gradient(160deg, #1A1D2B 0%, #10121B 100%);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
@@ -1267,14 +1273,24 @@
     }
 
     .gallery-stage.landscape {
+      min-height: 0;
       aspect-ratio: 16 / 9;
     }
 
     .gallery-stage img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
+      max-height: 82vh;
+      object-fit: contain;
       display: block;
+    }
+
+    .gallery-stage.landscape img {
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      object-fit: cover;
+      object-position: center top;
     }
 
     .gallery-caption {
@@ -1555,6 +1571,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       display: block;
     }
 
@@ -2948,7 +2965,13 @@
       const isSoon = col.status !== "ON";
       const memberCount = (col.members || []).length;
       const duoCount = (col.duos || []).length;
-      const countText = duoCount > 0 ? `${memberCount} ГЕРОЕВ + DUO` : `${memberCount} ГЕРОЯ`;
+      const heroWord = (n => {
+        const mod10 = n % 10, mod100 = n % 100;
+        if (mod10 === 1 && mod100 !== 11) return "ГЕРОЙ";
+        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "ГЕРОЯ";
+        return "ГЕРОЕВ";
+      })(memberCount);
+      const countText = duoCount > 0 ? `${memberCount} ${heroWord} + DUO` : `${memberCount} ${heroWord}`;
 
       return `
         <article class="collection-card" data-collection-id="${escapeHtml(col.id)}">
