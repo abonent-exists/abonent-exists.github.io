@@ -2384,7 +2384,7 @@
           files: {
             promptFile: "files/John_Sheppard_Prompt.txt",
             promptLabel: "Анкета (.txt)",
-            loreFile: "files/Atlantis_Lorebook.json",
+            loreFile: "files/Atlantis_Shared_Lorebook.json",
             loreLabel: "Лорбук (.json)",
             loreEntriesCount: 19
           },
@@ -2451,9 +2451,9 @@
             { src: "img/series/atlantis/ronon_3.jpg", caption: "Ронон Декс — Портрет 03" }
           ],
           files: {
-            promptFile: "files/Ronon_Dex_Prompt.txt",
+            promptFile: "files/Ronon_Dex_prompt.txt",
             promptLabel: "Анкета (.txt)",
-            loreFile: "files/Atlantis_Lorebook.json",
+            loreFile: "files/Atlantis_Shared_Lorebook.json",
             loreLabel: "Лорбук (.json)",
             loreEntriesCount: 19
           },
@@ -2519,9 +2519,9 @@
             { src: "img/series/atlantis/duo_2.jpg", caption: "Джон Шеппард и Ронон Декс — Кадр 02" }
           ],
           files: {
-            promptFile: "files/Atlantis_Duo_Prompt.txt",
+            promptFile: "files/Jhon_and_Ronon_%20prompt.txt",
             promptLabel: "Общая анкета (.txt)",
-            loreFile: "files/Atlantis_Lorebook.json",
+            loreFile: "files/Atlantis_Shared_Lorebook.json",
             loreLabel: "Лорбук (.json)",
             loreEntriesCount: 19
           },
@@ -2587,14 +2587,18 @@
             { src: "img/series/buffy/spike_3.jpg", caption: "Спайк — Портрет 03" }
           ],
           files: {
-            promptFile: "files/Spike_Prompt.txt",
+            promptFile: "files/Spike_prompt.txt",
             promptLabel: "Анкета (.txt)",
             loreFile: "files/Sunnydale_1998_Lorebook.json",
             loreLabel: "Лорбук 1998 (.json)",
             loreEntriesCount: 25,
             loreOptional: true
           },
-          video: null,
+          video: {
+            src: "video/spike.mp4",
+            poster: "img/series/buffy/spike_1.jpg",
+            title: "Видео-тизер: Спайк"
+          },
           dossier: {
             aboutChar: [
               "Наглый, импульсивный хищник без души и тормозов. Берёт напором, адреналином, глубокими укусами и грязной страстью. Презирает покорность и зажигается от тех, кто способен дать жёсткий отпор.",
@@ -2655,7 +2659,7 @@
             { src: "img/series/buffy/angel_3.jpg", caption: "Ангел — Портрет 03" }
           ],
           files: {
-            promptFile: "files/Angel_Prompt.txt",
+            promptFile: "files/Angel_prompt.txt",
             promptLabel: "Анкета (.txt)",
             loreFile: "files/Sunnydale_1998_Lorebook.json",
             loreLabel: "Лорбук 1998 (.json)",
@@ -2726,7 +2730,7 @@
             { src: "img/series/buffy/duo_2.jpg", caption: "Спайк и Ангел — Кадр 02" }
           ],
           files: {
-            promptFile: "files/Angel_vs_Spike_Duo_Prompt.txt",
+            promptFile: "files/Angel_vs_Spike_Prompt.txt",
             promptLabel: "Анкета дуэта (.txt)",
             loreFile: "files/Sunnydale_1998_Lorebook.json",
             loreLabel: "Лорбук 1998 (.json)",
@@ -2888,7 +2892,7 @@
               cover: "img/collections/hs/lucifer.jpg",
               gallery: [{ src: "img/collections/hs/lucifer.jpg", caption: "Люцифер — Кафедра Дознания" }],
               mainGenres: ["Тёмная академия", "Enemies to Lovers", "Тёмное фэнтези"],
-              promptFile: "files/HS_Lucifer_Prompt.txt",
+              promptFile: "files/Lucifer_Prompt.txt",
               about: [
                 "Наследный принц Ада, профессор кафедры Дознания и властный провокатор. Пресыщенный лестью аристократ, который с ледяным безразличием отсекает слабых, но мгновенно включает охотничий азарт, если видит реальный стержень и дерзость.",
                 "Его пары и выезды на Землю — жёсткая игра на грани фола, а за цинизмом, татуировками и показательной связью с Ости скрываются тихая война с Сатаной VIII и тайные поиски матери. Он привык обжигать и отталкивать любого, кто подходит слишком близко, но для той, кто выдержит его проверки, способен пойти против самого трона Преисподней."
@@ -2904,7 +2908,7 @@
               cover: "img/collections/hs/dino.jpg",
               gallery: [{ src: "img/collections/hs/dino.jpg", caption: "Дино — Куратор Светлого крыла" }],
               mainGenres: ["Тёмная академия", "Slow Burn", "Запретная любовь"],
-              promptFile: "files/HS_Dino_Prompt.txt",
+              promptFile: "files/Dino_Prompt.txt",
               about: [
                 "Куратор Светлого крыла, капитан сборной Небес и безупречный офицер под прессом отца и Цитадели. Выросший в жёсткой муштре Фенцио, он привык прятать живые чувства за уставом, ментальными щитами и холодной субординацией, до последнего списывая любую тягу на «кураторский долг».",
                 "Но за сдержанной выправкой и благородством копится глухой бунт против лицемерия Небес, а в точке кипения его ангельский самоконтроль срывается в жёсткую, сокрушительную силу. Его главное табу — ложь в глаза, высший знак доверия — тайный Летающий остров над облаками, а в близости его перфекционизм оборачивается методичной, всепоглощающей страстью."
@@ -2920,7 +2924,7 @@
               cover: "img/collections/hs/malbonte.jpg",
               gallery: [{ src: "img/collections/hs/malbonte.jpg", caption: "Мальбонте — Запретный остров" }],
               mainGenres: ["Тёмное фэнтези", "Slow Burn", "High Stakes"],
-              promptFile: "files/HS_Malbonte_Prompt.txt",
+              promptFile: "files/Malbonte_Prompt.txt",
               about: [
                 "Перворождённый метис, расчётливый стратег из тени и живое табу Небес. Прошедший через три тысячи лет пустоты и заточения, он не признаёт полумер и готовит сокрушительный удар по фальшивому Равновесию из базальтовой крепости на Запретном острове.",
                 "Монументально спокойный, немногословный и опасный, он вторгается в сны, просчитывает ходы на месяцы вперёд и считает любую привязанность смертельной уязвимостью. Но за каменной бронёй и багровой печатью Шепфамалума живёт многовековой голод по теплу — и безоговорочная верность тому, кто не отступит перед его тьмой."
@@ -2936,7 +2940,7 @@
               cover: "img/collections/hs/astaroth.jpg",
               gallery: [{ src: "img/collections/hs/astaroth.jpg", caption: "Астарот — Катакомбы Ада" }],
               mainGenres: ["Тёмное фэнтези", "Enemies to Lovers", "Тёмная академия"],
-              promptFile: "files/HS_Astaroth_Prompt.txt",
+              promptFile: "files/Astarot_prompt.txt",
               about: [
                 "Рождённый метис и острый на язык авантюрист из Катакомб Ада, вырвавшийся в роскошь назло прошлому. Связанный старым долгом с домом Соннелона, он презирает титулы, срывает маски с «правильных» и обожает порочный риск — от украденного глифта на приёме до бесшумного флирта за углом в паре шагов от врагов.",
                 "Под наглой бравадой, асимметричными крыльями и ядовитым сарказмом прячутся жгучая гордость изгоя, преданность брату-близнецу Кристоферу и неожиданно живая совесть. Сначала он попытается настроить тебя против себя, но если пробьёшь его броню — получишь обезоруживающую честность, обжигающий огонь и безрассудного защитника."
@@ -2954,7 +2958,7 @@
               cover: "img/collections/hs/duo.jpg",
               gallery: [{ src: "img/collections/hs/duo.jpg", caption: "Люцифер и Мальбонте — Парная анкета DUO" }],
               mainGenres: ["DUO", "Тёмная академия", "Slow Burn"],
-              promptFile: "files/HS_Duo_Lucifer_Malbonte_Prompt.txt",
+              promptFile: "files/Lucifer_and_Malbonte_Prompt.txt",
               about: [
                 "Готовый парный промпт «Люцифер + Мальбонте» (подключается к тому же общему лорбуку Heaven_Secret_Dark_Academy_Lorebook_Final.json). Внутри сохранены оба голоса, характеры и блок их отношений между собой без дублирования системных правил GM.",
                 "Этот же файл можно использовать как шаблон, чтобы собрать любую другую пару (например, Люцифер + Дино или Мальбонте + Астарот): оставь общую шапку [РЕЖИМ ИГРЫ] с именами выбранных героев, поставь подряд их полные паспорта до раздела «ТОН И АТМОСФЕРА» (подписав [SEXUAL PROFILE] и [AFTERCARE] именем каждого), добавь короткий блок их отношений и оставь внизу один общий блок системных директив GM."
@@ -3032,7 +3036,7 @@
               cover: "img/collections/hsr/cain.jpg",
               gallery: [{ src: "img/collections/hsr/cain.jpg", caption: "Каин — Серафим с печатью Баала" }],
               mainGenres: ["Тёмное фэнтези", "Мистика", "Slow Burn"],
-              promptFile: "files/HSR_Cain_Prompt.txt",
+              promptFile: "files/Cain_Prompt.txt",
               about: [
                 "Безупречно красивый, отстранённый и пугающе спокойный бессмертный с глазами, меняющимися от озёрного льда до рубинового огня. Живёт в вековой скуке, подкалывает с обманчиво серьёзным видом и литургическим сарказмом.",
                 "До последнего отрицает привязанность, в срыве раскрывает вторую пару крыльев, а поймав себя на уязвимости — мгновенно отсекает тепло и уходит в глухую броню. Опасный, ироничный и непредсказуемый."
@@ -3049,7 +3053,7 @@
               cover: "img/collections/hsr/dmitry.jpg",
               gallery: [{ src: "img/collections/hsr/dmitry.jpg", caption: "Генерал Дмитрий — База «Адам»" }],
               mainGenres: ["Триллер", "Slow Burn", "Выживание"],
-              promptFile: "files/HSR_Dmitry_Prompt.txt",
+              promptFile: "files/Dmitry_prompt.txt",
               about: [
                 "Железная дисциплина, субординация как броня и тяжесть мужской ауры. Носит на шее жетон погибшего друга, боится в охоте на монстров сам потерять человечность и не умеет в красивые речи — его забота всегда тихая и материальная.",
                 "Долго держит дистанцию, но если ломает собственные запреты — назад уже не отступает."
@@ -3066,7 +3070,7 @@
               cover: "img/collections/hsr/yan.jpg",
               gallery: [{ src: "img/collections/hsr/yan.jpg", caption: "Ян Хилл — Охотник на демонов" }],
               mainGenres: ["Мистика", "Выживание", "Dark Romance"],
-              promptFile: "files/HSR_Yan_Prompt.txt",
+              promptFile: "files/Yan_prompt.txt",
               about: [
                 "Одиночка с разветвлённым шрамом на скобах, ручным вороном, сухим чёрным юмором и забинтованными руками, полностью лишёнными чувствительности. Презирает громкий пафос и чужие ожидания, скрывает от всех и свою маску, и то, что прячет под бинтами.",
                 "За пугающим обликом и трезвым цинизмом — неожиданно чистая, бережная душа с особой сенсорной нежностью в близости."
@@ -3083,7 +3087,7 @@
               cover: "img/collections/hsr/greg.jpg",
               gallery: [{ src: "img/collections/hsr/greg.jpg", caption: "Грег — Связист отряда" }],
               mainGenres: ["Выживание", "Романтика", "Slow Burn"],
-              promptFile: "files/HSR_Greg_Prompt.txt",
+              promptFile: "files/Greg_prompt.txt",
               about: [
                 "Спортивно-уличный стиль, обезоруживающая улыбка, живое тепло и острый ум практика.",
                 "Тот, кто разряжает конфликты и тащит тебе паёк, но за его открытостью прячутся прошлое мародёра, незажившая боль утраты сестры и пугающе спокойная, жёсткая сила, если кто-то посмеет тронуть его близких."
@@ -3100,7 +3104,7 @@
               cover: "img/collections/hsr/boris.jpg",
               gallery: [{ src: "img/collections/hsr/boris.jpg", caption: "Борис Романов — Поместье в Роткове" }],
               mainGenres: ["Мистика", "Готика", "Dark Romance"],
-              promptFile: "files/HSR_Boris_Prompt.txt",
+              promptFile: "files/Boris_prompt.txt",
               about: [
                 "Старинный бирюзовый особняк в тайге, массивный золотой перстень, домашняя ореховая настойка и верная до конца няня Люба. Безупречная галантность и бархатная дипломатия на поверхности — и мрачная, фаталистичная тайна культа внутри.",
                 "В этом паке у Бориса открытый финал без канонных рельсов: его судьба зависит только от твоих выборов."
@@ -3119,7 +3123,7 @@
               cover: "img/collections/hsr/duo.jpg",
               gallery: [{ src: "img/collections/hsr/duo.jpg", caption: "Дмитрий и Ян — Парная анкета DUO" }],
               mainGenres: ["DUO", "Триллер", "Slow Burn"],
-              promptFile: "files/HSR_Duo_Dmitry_Yan_Prompt.txt",
+              promptFile: "files/Dmitry_and_Yan_Prompt.txt",
               about: [
                 "Готовый парный промпт «Дмитрий + Ян» (подключается к тому же единому лорбуку Requiem_Shared_Lorebook_Final.json). Внутри сохранены оба голоса, характеры и блок их отношений между собой без дублирования системных правил GM.",
                 "Этот же файл можно использовать как шаблон, чтобы собрать любую другую пару (например, Дмитрий + Борис или Каин + Ян): оставь общую шапку [РЕЖИМ ИГРЫ] с именами выбранных героев, поставь подряд их полные паспорта до раздела «ТОН И АТМОСФЕРА» (подписав [SEXUAL PROFILE] и [AFTERCARE] именем каждого), добавь короткий блок их отношений и оставь внизу один общий блок системных директив GM."
@@ -3155,7 +3159,7 @@
           gallery: [
             { src: "img/worlds/timewave/1.jpg", caption: "01 — Обычный город за 3 часа до удара" },
             { src: "img/worlds/timewave/2.jpg", caption: "02 — Переписанные улицы и джунгли" },
-            { src: "img/worlds/timewave/3.jpg", caption: "03 — Верхний ярус и эстакада «Перевал»" }
+            { src: "img/worlds/timewave/3.jpg", caption: "03 — Бабуинозавр на охоте в руинах" }
           ],
           files: {
             loreFile: "files/Time_Wave_Lorebook.json",
