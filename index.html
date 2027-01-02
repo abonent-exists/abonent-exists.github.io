@@ -616,7 +616,7 @@
     .duo-media {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 9;
+      min-height: 260px;
       background: linear-gradient(155deg, #1E1B2E 0%, #10111A 100%);
       border-bottom: 1px solid var(--border);
       overflow: hidden;
@@ -624,7 +624,8 @@
 
     .duo-media img {
       width: 100%;
-      height: 100%;
+      height: auto;
+      max-height: 540px;
       object-fit: cover;
       object-position: center top;
       display: block;
@@ -1111,6 +1112,8 @@
       font-size: 12.5px;
       color: var(--text-muted);
       line-height: 1.55;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .upload-memo.world-memo {
@@ -1279,6 +1282,10 @@
       overflow: hidden;
       cursor: zoom-in;
       margin-bottom: 12px;
+    }
+
+    .gallery-stage.banner-stage {
+      min-height: 190px;
     }
 
     .gallery-stage.landscape {
@@ -1477,6 +1484,8 @@
       color: var(--text-muted);
       margin: 0 0 9px;
       line-height: 1.58;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .lore-block p:last-child {
@@ -1498,6 +1507,8 @@
       font-size: 13.5px;
       color: var(--text-muted);
       line-height: 1.52;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .feature-list li::before {
@@ -2358,7 +2369,7 @@
           category: "series",
           code: "TV-01",
           status: "ON",
-          worldShort: "АТЛАНТИДА • 21+",
+          worldShort: "STARGATE ATLANTIS • 21+",
           name: "Джон Шеппард",
           role: "Подполковник ВВС, военный пилот-ас",
           subtitle: "Человек, на чьих плечах держится оборона спящего города Древних — сухое упрямство боевого пилота, тактический ум и ген АТА.",
@@ -2429,7 +2440,7 @@
           category: "series",
           code: "TV-02",
           status: "ON",
-          worldShort: "АТЛАНТИДА • 21+",
+          worldShort: "STARGATE ATLANTIS • 21+",
           name: "Ронон Декс",
           role: "Воин Сатеды и бывший «Бегун»",
           subtitle: "Семь лет под непрерывной охотой Рейфов, боевые шрамы, верный Particle Magnum и нерушимая стена для тех, кого он принял в «свои».",
@@ -2494,7 +2505,7 @@
           code: "TV-DUO",
           status: "ON",
           isDuo: true,
-          worldShort: "АТЛАНТИДА • DUO • 21+",
+          worldShort: "STARGATE ATLANTIS • DUO",
           name: "Джон и Ронон",
           role: "Два полюса одной команды • Общая анкета",
           subtitle: "Ирония и расчётливая тактика боевого пилота против молчаливой мощи и инстинктов охотника — общая анкета на двоих и единый лорбук Пегаса.",
@@ -2565,7 +2576,7 @@
           category: "series",
           code: "TV-03",
           status: "ON",
-          worldShort: "БАФФИ И АНГЕЛ • 21+",
+          worldShort: "BUFFY THE VAMPIRE SLAYER • 21+",
           name: "Спайк",
           role: "Бездушный убийца Истребительниц",
           subtitle: "Наглый, импульсивный хищник без души и тормозов — панк-хаос, виски, глубокие укусы и дикая одержимость.",
@@ -2638,7 +2649,7 @@
           category: "series",
           code: "TV-04",
           status: "ON",
-          worldShort: "БАФФИ И АНГЕЛ • 21+",
+          worldShort: "BUFFY THE VAMPIRE SLAYER • 21+",
           name: "Ангел",
           role: "Древний вампир с душой",
           subtitle: "Мрачный ночной детектив с сухим юмором и железным самоконтролем поверх дремлющего садиста Ангелуса.",
@@ -2707,7 +2718,7 @@
           code: "TV-DUO",
           status: "ON",
           isDuo: true,
-          worldShort: "БАФФИ И АНГЕЛ • DUO • 21+",
+          worldShort: "BUFFY THE VAMPIRE SLAYER • DUO",
           name: "Спайк и Ангел",
           role: "Универсальная анкета «Ангел vs Спайк»",
           subtitle: "Древний вампир с душой против бездушного убийцы Истребительниц — старинный особняк против фамильного склепа и вековое соперничество.",
@@ -2794,30 +2805,88 @@
           id: "dexter-morgan",
           category: "series",
           code: "TV-05",
-          status: "СКОРО",
-          worldShort: "ДЕКСТЕР • 21+",
+          status: "ON",
+          worldShort: "DEXTER • 21+",
           name: "Декстер Морган",
-          role: "Эксперт по брызгам крови",
-          subtitle: "Тот самый Декстер Морган — безупречный криминалист полиции Майами днём и холодный охотник со своим Кодексом ночью.",
+          role: "Эксперт по брызгам крови • Майами, 2007 (AU)",
+          subtitle: "Волк в овечьей шкуре: днём — вежливый криминалист Miami Metro с коробкой пончиков, ночью — хладнокровный охотник с Тёмным попутчиком и Кодексом Гарри.",
           mainGenres: ["Триллер", "Криминал", "Детектив"],
-          allGenres: ["Psychological Thriller", "Crime Drama", "Dark Romance", "Miami Noir", "21+"],
-          epigraph: "«Сегодня та самая ночь. И она будет случаться снова и снова.»",
-          cover: "img/characters/dexter/1.jpg",
+          allGenres: [
+            "Psychological Thriller",
+            "Detective Procedural",
+            "Crime Drama",
+            "Sunlit Noir",
+            "Dark Comedy",
+            "Secret Identity",
+            "High Stakes",
+            "Zero Plot Armor",
+            "Slow Burn",
+            "Dual Persona",
+            "Cat and Mouse",
+            "Quiet Intimacy",
+            "Somatic Tension",
+            "21+"
+          ],
+          epigraph: "«Эй, я принёс глазированные пончики!» — Улыбнись, Декстер. Покажи зубы — но только так, как это делают нормальные люди.",
+          cover: "img/series/dexter/1.jpg",
           gallery: [
-            { src: "img/characters/dexter/1.jpg", caption: "Декстер Морган — Портрет 01" }
+            { src: "img/series/dexter/1.jpg", caption: "Декстер Морган — Портрет 01" },
+            { src: "img/series/dexter/2.jpg", caption: "Декстер Морган — Портрет 02" },
+            { src: "img/series/dexter/3.jpg", caption: "Декстер Морган — Портрет 03" }
           ],
           files: {
-            promptFile: "files/Dexter_Morgan_Prompt.txt",
+            promptFile: "files/Dexter_Prompt.txt",
             promptLabel: "Анкета (.txt)",
-            loreFile: null,
-            loreLabel: ""
+            loreFile: "files/Sunlit_Blood_Miami_2007_Final.json",
+            loreLabel: "Лорбук (.json)",
+            loreEntriesCount: 16
           },
           video: null,
           dossier: {
+            aboutTitle: "Декстер Морган // Волк в овечьей шкуре",
             aboutChar: [
-              "Карточка готовится к публикации. Здесь появится полное описание персонажа, завязки старта и готовый файл анкеты для загрузки в бота."
-            ]
-          }
+              "Днём — вежливый, обаятельный эксперт-криминалист по брызгам крови в убойном отделе Miami Metro, который носит коллегам пончики и безупречно держит маску «нормального парня». Ночью — хладнокровный охотник с Тёмным попутчиком внутри, вершащий собственное правосудие над теми, кто ускользнул от закона.",
+              "В игре работает его фирменный внутренний голос — сухой, клинический, с чёрной иронией и мысленными спорами с Гарри.",
+              "Кодекс Гарри и цена ошибки: он охотится только на виновных, но Первое правило стоит выше любых симпатий — «Никогда не попадайся». Криминальный Майами реален и опасен: если полезть не туда, можно поплатиться жизнью. И если ты встанешь у Декстера на пути или окажешься реальной угрозой его тайне — возникшие чувства не дадут автоматической гарантии безопасности."
+            ],
+            worldTitle: "О мире: Майами, 2007 (AU)",
+            worldText: [
+              "2007 год. Слепящее тропическое солнце, влажная жара, кубинский эспрессо и неоновые ночи Майами — города, где за фасадом пляжей и офисных жалюзи идёт своя охота, а в тёмных водах Гольфстрима бесследно исчезают чёрные мешки с катера «Ломтик жизни».",
+              "Формат AU: без Риты и детей. Декстер — одиночка без «призрака бывшей» и семейного камуфляжа, так что пространство истории полностью открыто для тебя."
+            ],
+            gameplayHighlights: [
+              {
+                title: "Живой отдел Miami Metro (в духе озвучки Novafilm)",
+                text: "Взрывная и прямолинейная сестра Дебра Морган, сальный шутник Винс Масука, добродушный Анхель Батиста, амбициозная интриганка Мария ЛаГуэрта и сержант Джеймс Доукс, который единственным в участке нутром чует за вежливой улыбкой Декстера настоящего хищника."
+              },
+              {
+                title: "Тень брата",
+                text: "По мере развития сюжета в городе всплывает дело Ледяного убийцы с идеально обескровленными телами, а рядом с Деброй появляется очаровательный врач-протезист — тот, кто связан с Декстером общей кровью и прошлым. Он хочет «освободить» брата от Кодекса и не потерпит рядом никого, кто удерживает Декстера в мире обычных людей."
+              },
+              {
+                title: "Поздние ставки",
+                text: "Если история зайдёт далеко и между вами сложится настоящая связь, на горизонте может появиться и более страшный охотник — со своим тридцатилетним циклом."
+              }
+            ],
+            closingLine: "Ночь в Майами только начинается. Тёмный попутчик уже не спит."
+          },
+          playerRoles: [
+            {
+              title: "Коллега по Miami Metro",
+              desc: "Новый детектив, криминалист или профайлер: работаешь плечом к плечу с Деброй и Декстером над кровавыми делами Майами, отбиваешься от шуток Масуки и первой начинаешь замечать странные нестыковки в идеальных отчётах и ночных исчезновениях Декстера.",
+              copyText: "Моя героиня — новый специалист в убойном отделе Miami Metro. Первый рабочий день начинается с нового дела, шуток Масуки и коробки глазированных пончиков от Декстера Моргана."
+            },
+            {
+              title: "Человек со стороны",
+              desc: "Соседка по Бэй-Харбор, журналистка или подруга Дебры: ты случайно оказываешься слишком близко к его ночной жизни — у причала марины или на месте, где тебе точно не стоило быть. Только от тебя зависит, как разыграть эту партию: сделать вид, что ничего не видела, рискнуть заглянуть за маску или вступить в опасную игру в кошки-мышки.",
+              copyText: "Моя героиня — соседка Декстера по Бэй-Харбор, которая поздней ночью случайно сталкивается с ним у причала марины рядом с катером «Ломтик жизни»."
+            },
+            {
+              title: "Та, кто сама ходит по краю",
+              desc: "Адвокат, информатор или охотница за правдой: ваши пути пересекаются на одном из преступников, которого суд отпустил на свободу. Декстеру придётся решить, кто ты для него — неожиданная союзница или проблема, которую нужно убрать.",
+              copyText: "Моя героиня сама вышла на след преступника, которого суд отпустил из-за процессуальной ошибки — и ночью обнаружила, что за этим человеком уже охотится Декстер Морган."
+            }
+          ]
         }
       ],
 
@@ -3157,7 +3226,7 @@
           ],
           cover: "img/worlds/timewave/1.jpg",
           gallery: [
-            { src: "img/worlds/timewave/1.jpg", caption: "01 — Обычный город за 3 часа до удара" },
+            { src: "img/worlds/timewave/1.jpg", caption: "01 — Эффект бабочки: удар Первой волны" },
             { src: "img/worlds/timewave/2.jpg", caption: "02 — Переписанные улицы и джунгли" },
             { src: "img/worlds/timewave/3.jpg", caption: "03 — Бабуинозавр на охоте в руинах" }
           ],
@@ -3421,7 +3490,7 @@
             <div class="media-badges">
               <span class="badge-id">${escapeHtml(ch.code)}</span>
               ${isDuo
-                ? `<span class="badge-duo">DUO • 2 ГЕРОЯ</span>`
+                ? `<span class="badge-duo">• 2 ГЕРОЯ</span>`
                 : `<span class="badge-status ${isSoon ? "soon" : ""}">• ${escapeHtml(ch.status)}</span>`
               }
             </div>
@@ -3498,7 +3567,7 @@
         CATALOG_DATA.soloCharacters.forEach(ch => {
           if (cat !== "all" && ch.category !== cat) return;
           if (genre !== "Все жанры" && !(ch.mainGenres || []).includes(genre)) return;
-          const hay = [ch.name, ch.role, ch.worldShort, ...(ch.mainGenres || []), ...(ch.allGenres || [])].join(" ").toLowerCase();
+          const hay = [ch.name, ch.role, ch.worldShort, ch.subtitle, ch.dossier && ch.dossier.worldTitle, ...(ch.mainGenres || []), ...(ch.allGenres || [])].join(" ").toLowerCase();
           if (hay.includes(q)) {
             directMatches.push(buildSoloCardHtml(ch));
           }
@@ -3779,7 +3848,7 @@
       `;
 
       content.innerHTML = `
-        <div class="gallery-stage" id="colBannerStage">
+        <div class="gallery-stage banner-stage" id="colBannerStage">
           <div class="gallery-zoom-hint">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
           </div>
