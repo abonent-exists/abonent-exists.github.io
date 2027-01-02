@@ -1553,6 +1553,17 @@
       display: block;
     }
 
+    .scene-note {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 16.5px;
+      line-height: 1.42;
+      color: #D2E3FF;
+      margin: -4px 0 14px;
+      padding-left: 11px;
+      border-left: 2px solid var(--sapphire);
+    }
+
     /* Карточки NPC */
     .npc-group-title {
       font-family: var(--font-mono);
@@ -3301,6 +3312,150 @@
             }
           ],
           telemetryTemplate: "День <день> | <локация> | <день недели> | <дата> | <время> | ДО НОВОЙ ВОЛНЫ: <до_волны> | ВОЛНА: <волна>",
+          startStep4: "Напишите боту «начинай игру» — пролог запустится сам. Первый удар — в 15:00. У вас три часа мирной жизни.",
+          startCommand: "начинай игру"
+        },
+        {
+          id: "nightfall-protocol",
+          code: "MW-02",
+          status: "LIVE",
+          eyebrow: "МОДУЛЬНЫЙ МИР • 21+",
+          name: "Протокол ночи",
+          tagline: "Модульный мир в атмосфере «Я — легенда» и «Одних из нас»: осеннее солнце садится ровно в 18:00 — и город, где день принадлежит людям, переходит к тем, кем они были.",
+          mainGenres: ["Выживание", "Хоррор", "Триллер"],
+          allGenres: [
+            "Post-Apocalyptic Thriller",
+            "Survival Horror",
+            "Dark Romance & Slow Burn",
+            "Forced Proximity",
+            "Primal Danger",
+            "Body Horror",
+            "21+"
+          ],
+          cover: "img/worlds/nightfall/1.jpg",
+          gallery: [
+            { src: "img/worlds/nightfall/1.jpg", caption: "01 — Город двух миров: день и ночь после 18:00" },
+            { src: "img/worlds/nightfall/2.jpg", caption: "02 — 14 октября: последние минуты перед первым закатом" },
+            { src: "img/worlds/nightfall/3.jpg", caption: "03 — Замершее шоссе: обманчивая дневная тишина" }
+          ],
+          files: {
+            loreFile: "files/Nightfall_Lorebook_Final.json",
+            loreLabel: "Лорбук (.json)",
+            loreEntriesCount: 40,
+            systemFile: "files/Nightfall_Protocol_System_Prompt.txt",
+            systemLabel: "Системный промпт (.txt)"
+          },
+          video: null,
+          about: {
+            whatIsModular: "Это готовая вселенная, которую можно «надеть» на любого персонажа. Берёте свою героиню + любимую карточку героя — и отправляете их в этот мир. Никакой возни с сюжетом: город уже живёт сам — со своими локациями, жителями, фракциями, кризисами и законами. Вы просто играете, а история разворачивается вокруг вас. Захотели другой сеттинг — тот же герой отправится в следующий мир. Один персонаж — бесконечность историй.",
+            howItStarts: [
+              "14 октября, 13:00 — ровно за пять часов до заката. Ясный осенний день, обычный мегаполис, привычные пробки и кофе на веранде. Никто вокруг ещё не знает, что в 18:00 старый мир закончится. Первый закат новой эпохи вы встретите лично — и первая ночь станет самой длинной в вашей жизни.",
+              "Неизвестная инфекция превращает людей в быстрых ночных хищников. Прямой солнечный свет и ультрафиолет выжигают их заживо — поэтому днём улицы замирают в обманчивой тишине, а с сумерками из подвалов, паркингов и тоннелей метро поднимается скрежет когтей."
+            ],
+            inlineScenes: [
+              {
+                src: "img/worlds/nightfall/bastion.jpg",
+                caption: "Форпост «Бастион» под УФ-прожекторами",
+                note: "«Бастион» укроет от тьмы, но цена за свет прожекторов — строгая дисциплина, жизнь по уставу и чужой страх за спиной."
+              },
+              {
+                src: "img/worlds/nightfall/house.jpg",
+                caption: "Заколоченное укрытие и твари в сумерках",
+                note: "Или сделайте крепость сами. Заколоченные окна спасут от чужих правил, но в тишине осеннего города другие выжившие порой опаснее тварей."
+              }
+            ],
+            howToPlay: [
+              {
+                title: "Ваша героиня",
+                text: "Характер, прошлое, внешность — всё ваше."
+              },
+              {
+                title: "Главный герой на ваш выбор",
+                text: "Любая ваша карточка персонажа (за него играет ИИ)."
+              },
+              {
+                title: "Живые NPC и свобода выбора",
+                text: "У главного героя нет монополии на ваше внимание. В городе действуют полноценные, автономные персонажи — с каждым можно выстроить союз, вражду или настоящую романтическую линию (если сумеете пробить их броню — автоматически здесь никто не влюбляется)."
+              },
+              {
+                title: "Свои персонажи",
+                text: "Можно свободно добавлять своих NPC — мир примет всех."
+              }
+            ],
+            livingFeatures: [
+              {
+                title: "Телеметрия в каждой сцене",
+                text: "День, дата, точное время и таймер до заката или рассвета — всегда перед глазами. Минуты уходят, пока вы спорите, ищете припасы или не можете отвести друг от друга глаз."
+              },
+              {
+                title: "Живой город за кадром",
+                text: "Фракции не ждут вас на паузе: «Бастион» теряет или отбивает патрули, на «Слепом Шлюзе» меняются цены на солярку, армейские кордоны перестраиваются, а стаи уходят в соседние кварталы."
+              },
+              {
+                title: "Туман войны",
+                text: "Персонажи не читают мысли и не знают правил катастрофы заранее — до правды о вспышке, уязвимостях тварей и чужих тайнах придётся добираться самим."
+              },
+              {
+                title: "Ночь нельзя «переждать»",
+                text: "Твари чуют страх, кровь и сбитый пульс, аккумуляторы УФ-фонарей тают, а солярка для генератора дороже золота."
+              },
+              {
+                title: "Никакой сюжетной брони и быстрых чудес",
+                text: "Здесь нет «волшебной вакцины в соседнем сейфе» и заранее написанного хэппи-энда. Дорога к спасению или лекарству будет долгой и тяжёлой, раны оставляют шрамы, а потерять можно любого."
+              },
+              {
+                title: "Право на передышку и близость (21+)",
+                text: "Этот мир строится на контрасте ледяного ужаса за стеной и живого тепла внутри укрытия. Ночные часы под фиолетовым светом УФ-ламп принадлежат вам — никто не обязан срывать каждую личную сцену внезапным нападением."
+              }
+            ],
+            afterFeaturesScene: {
+              src: "img/worlds/nightfall/alpha.jpg",
+              caption: "Ночной вожак и стая на закате",
+              note: "Тьма больше не слепа. У неё появились глаза, память и чужая воля."
+            },
+            whatNextTitle: "А что дальше?",
+            whatNextIntro: "Этот мир не заканчивается титрами.",
+            whatNextItems: [
+              "Вы сами решаете, какой станет ваша история: попытка добраться до правды и лекарства, прорыв за оцепление, борьба за власть в городе или тихая крепость на крыше вдвоём.",
+              "Судьба здесь не всегда милосердна: обстоятельства могут развести тех, кто был вместе, и на недели оставить лишь помехи рации и холодные следы. Никто не подарит счастливую случайность — всё, что вы сохраните или вернёте, вы отвоюете сами."
+            ],
+            closingLine: "Рассвет в 06:00. Всегда. Вопрос лишь в том, доживёте ли вы до него — и с кем."
+          },
+          npcs: [
+            {
+              name: "Маркус (45 лет)",
+              role: "Комендант военного форпоста «Бастион»",
+              photo: "img/worlds/nightfall/npc/marcus.jpg",
+              desc: "Человек со шрамом на шее и стальными нервами, который держит периметр ценой собственного сна и не открывает ворота после 18:00."
+            },
+            {
+              name: "Влас (38 лет)",
+              role: "Хозяин «Пепельной стаи» и «Слепого Шлюза»",
+              photo: "img/worlds/nightfall/npc/vlas.jpg",
+              desc: "Харизматичный и опасный хозяин подземного чёрного рынка. В рухнувшем мире он наконец в своей стихии: презирает трусов, держит слово и обожает игру нервов."
+            },
+            {
+              name: "Кэл «Призрак» (29 лет)",
+              role: "Диггер, руфер и промышленный альпинист",
+              photo: "img/worlds/nightfall/npc/kal.jpg",
+              desc: "Не выносит чужих приказов, ходит по крышам и шахтам там, где другие срываются, и прячет человечность за едкой уличной иронией."
+            },
+            {
+              name: "Доктор Нора Вайн (32 года)",
+              role: "Инфекционист",
+              photo: "img/worlds/nightfall/npc/nora.jpg",
+              desc: "Блестящий инфекционист с острым языком и стальными нервами. Знает о происходящем больше, чем готова говорить вслух, и не пасует там, где сдаются другие."
+            },
+            {
+              name: "Джессика (24 года)",
+              role: "Бывшая бьюти-блогерша",
+              photo: "img/worlds/nightfall/npc/jessica.jpg",
+              desc: "Катастрофа застала её совсем не готовой. Её легко недооценить по первому взгляду — но она на удивление быстро учится читать людей и зубами цепляется за жизнь."
+            }
+          ],
+          telemetryTemplate: "День <N> | <локация> | <дата> | <ЧЧ:ММ> | ДО ЗАКАТА: <X ч Y мин>",
+          telemetryExtra: "С 18:00 до рассвета поле меняется на НОЧЬ (рассвет через <X ч Y мин>). Таймер вверху каждого сообщения тикает не для красоты — это счётчик вашей жизни. Солнце сядет ровно в 18:00.",
+          startStep4: "Напишите боту «начинай игру» — пролог запустится сам. 14 октября, 13:00: осеннее солнце ещё высоко, город гудит, и никто вокруг не знает, что этот день последний. И что слово «закат» скоро будет значить совсем другое.",
           startCommand: "начинай игру"
         }
       ]
@@ -3487,13 +3642,6 @@
       return `
         <article class="char-card ${isDuo ? "duo-solo-card" : ""}" ${clickAttr}>
           <div class="char-media">
-            <div class="media-badges">
-              <span class="badge-id">${escapeHtml(ch.code)}</span>
-              ${isDuo
-                ? `<span class="badge-duo">• 2 ГЕРОЯ</span>`
-                : `<span class="badge-status ${isSoon ? "soon" : ""}">• ${escapeHtml(ch.status)}</span>`
-              }
-            </div>
             ${renderSmartImage(ch.cover, ch.name, isDuo ? "group" : "user")}
           </div>
           <div class="char-body">
@@ -3524,10 +3672,6 @@
       return `
         <article class="collection-card" data-collection-id="${escapeHtml(col.id)}">
           <div class="collection-media">
-            <div class="media-badges">
-              <span class="badge-id">${escapeHtml(col.code)}</span>
-              <span class="badge-status ${isSoon ? "soon" : ""}">• ${escapeHtml(countText)}</span>
-            </div>
             ${renderSmartImage(col.banner, col.name, "group")}
           </div>
           <div class="collection-body">
@@ -3644,10 +3788,6 @@
             soloCards += `
               <article class="char-card soon-card" aria-hidden="true">
                 <div class="char-media">
-                  <div class="media-badges">
-                    <span class="badge-id">OC-02..04</span>
-                    <span class="badge-status soon">• SOON</span>
-                  </div>
                   <div class="img-placeholder">
                     <div class="soon-plus">+</div>
                   </div>
@@ -3716,10 +3856,6 @@
       list.innerHTML = CATALOG_DATA.worlds.map(w => `
         <article class="world-card" data-world-id="${escapeHtml(w.id)}">
           <div class="world-media">
-            <div class="media-badges">
-              <span class="badge-id">${escapeHtml(w.code)}</span>
-              <span class="badge-status world">• ${escapeHtml(w.status)}</span>
-            </div>
             ${renderSmartImage(w.cover, w.name, "world")}
           </div>
           <div class="world-body">
@@ -3784,10 +3920,6 @@
           ${col.duos.map(d => `
             <article class="duo-card" data-open-member="${escapeHtml(d.id)}">
               <div class="duo-media">
-                <div class="media-badges">
-                  <span class="badge-id">${escapeHtml(d.code)}</span>
-                  <span class="badge-duo">DUO • 2 ГЕРОЯ</span>
-                </div>
                 ${renderSmartImage(d.cover, d.name, "group")}
               </div>
               <div class="duo-body">
@@ -3852,7 +3984,6 @@
           <div class="gallery-zoom-hint">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
           </div>
-          <div class="gallery-caption">${escapeHtml(col.name)}</div>
           ${renderSmartImage(col.banner, col.name, "group")}
         </div>
 
@@ -3887,10 +4018,6 @@
           ${(col.members || []).map(m => `
             <article class="char-card" data-open-member="${escapeHtml(m.id)}">
               <div class="char-media">
-                <div class="media-badges">
-                  <span class="badge-id">${escapeHtml(m.code)}</span>
-                  <span class="badge-status ${m.status !== "ON" ? "soon" : ""}">• ${escapeHtml(m.status)}</span>
-                </div>
                 ${renderSmartImage(m.cover, m.name, "user")}
               </div>
               <div class="char-body">
@@ -4009,7 +4136,6 @@
           <div class="gallery-zoom-hint">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
           </div>
-          <div class="gallery-caption">${escapeHtml(item.caption)}</div>
           ${renderSmartImage(item.src, item.caption, isDuo ? "group" : "user")}
         `;
         stage.onclick = () => openLightbox(item.src, item.caption);
@@ -4238,7 +4364,6 @@
           <div class="gallery-zoom-hint">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
           </div>
-          <div class="gallery-caption">${escapeHtml(item.caption)}</div>
           ${renderSmartImage(item.src, item.caption, "user")}
         `;
         stage.onclick = () => openLightbox(item.src, item.caption);
@@ -4359,7 +4484,28 @@
           <div class="lore-block">
             <h4>С чего всё начнётся?</h4>
             ${w.about.howItStarts.map(p => `<p>${escapeHtml(p)}</p>`).join("")}
+            ${(w.about.inlineScenes && w.about.inlineScenes.length) ? w.about.inlineScenes.map(sc => `
+              <div class="map-slot wide" data-lightbox-src="${escapeHtml(sc.src)}" data-lightbox-cap="${escapeHtml(sc.caption)}">
+                <div class="gallery-zoom-hint">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                </div>
+                <div class="gallery-caption">${escapeHtml(sc.caption)}</div>
+                ${renderSmartImage(sc.src, sc.caption, "world")}
+              </div>
+              ${sc.note ? `<p class="scene-note">${escapeHtml(sc.note)}</p>` : ""}
+            `).join("") : ""}
           </div>
+
+          ${(w.about.howToPlay && w.about.howToPlay.length) ? `
+            <div class="lore-block">
+              <h4>Как играть</h4>
+              <ul class="feature-list sapphire-list">
+                ${w.about.howToPlay.map(item => `
+                  <li><strong>${escapeHtml(item.title)}.</strong> ${escapeHtml(item.text)}</li>
+                `).join("")}
+              </ul>
+            </div>
+          ` : ""}
 
           <div class="lore-block">
             <h4>Что делает этот мир живым</h4>
@@ -4368,10 +4514,37 @@
                 <li><strong>${escapeHtml(f.title)}.</strong> ${escapeHtml(f.text)}</li>
               `).join("")}
             </ul>
-            <p style="margin-top:12px; color:#CFE0FF; font-family:var(--font-serif); font-size:17px; font-style:italic;">
-              ${escapeHtml(w.about.closingLine)}
-            </p>
+            ${w.about.afterFeaturesScene ? `
+              <div class="map-slot wide" style="margin-top:14px;" data-lightbox-src="${escapeHtml(w.about.afterFeaturesScene.src)}" data-lightbox-cap="${escapeHtml(w.about.afterFeaturesScene.caption)}">
+                <div class="gallery-zoom-hint">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                </div>
+                <div class="gallery-caption">${escapeHtml(w.about.afterFeaturesScene.caption)}</div>
+                ${renderSmartImage(w.about.afterFeaturesScene.src, w.about.afterFeaturesScene.caption, "world")}
+              </div>
+              ${w.about.afterFeaturesScene.note ? `<p class="scene-note">${escapeHtml(w.about.afterFeaturesScene.note)}</p>` : ""}
+            ` : ""}
+            ${(!w.about.whatNextTitle && w.about.closingLine) ? `
+              <p style="margin-top:12px; color:#CFE0FF; font-family:var(--font-serif); font-size:17px; font-style:italic;">
+                ${escapeHtml(w.about.closingLine)}
+              </p>
+            ` : ""}
           </div>
+
+          ${w.about.whatNextTitle ? `
+            <div class="lore-block">
+              <h4>${escapeHtml(w.about.whatNextTitle)}</h4>
+              ${w.about.whatNextIntro ? `<p>${escapeHtml(w.about.whatNextIntro)}</p>` : ""}
+              <ul class="feature-list sapphire-list">
+                ${(w.about.whatNextItems || []).map(it => `<li>${escapeHtml(it)}</li>`).join("")}
+              </ul>
+              ${w.about.closingLine ? `
+                <p style="margin-top:12px; color:#CFE0FF; font-family:var(--font-serif); font-size:17px; font-style:italic;">
+                  ${escapeHtml(w.about.closingLine)}
+                </p>
+              ` : ""}
+            </div>
+          ` : ""}
         </div>
 
         <div class="subpanel" id="sub-world-npcs">
@@ -4417,12 +4590,13 @@
                 <div class="step-body">
                   В лорбук уже вшита динамическая телеметрия, которая сама ведёт таймер в первой строке каждого ответа:
                   <div class="telemetry-box">${escapeHtml(w.telemetryTemplate)}</div>
+                  ${w.telemetryExtra ? `<div style="margin-top:6px;">${escapeHtml(w.telemetryExtra)}</div>` : ""}
                 </div>
               </div>
               <div class="step-item">
                 <span class="step-num" style="color:var(--sapphire); background:var(--sapphire-soft);">04</span>
                 <div class="step-body">
-                  Напишите боту <strong>«начинай игру»</strong> — пролог запустится сам. Первый удар — в 15:00. У вас три часа мирной жизни.
+                  ${escapeHtml(w.startStep4 || "Напишите боту «начинай игру» — пролог запустится сам.")}
                 </div>
               </div>
             </div>
